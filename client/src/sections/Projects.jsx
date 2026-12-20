@@ -6,36 +6,82 @@ import './Projects.css'
 const PROJECTS = [
   {
     id: 1,
-    title: 'Emergency Route Finder',
-    desc: 'Flask-based emergency routing system that finds optimal ambulance routes and nearby hospitals using Dijkstra\'s algorithm and Kruskal\'s MST. Visualises routes with Folium maps showing traffic, ETA, and distance.',
-    tech: ['Python', 'Flask', 'Folium', 'Graphs', 'Algorithms'],
-    github: 'https://github.com/shreychechani/Emergency-Route-Finder',
-    live: 'https://emergency-route-finder.onrender.com',
-    color: '#ef4444',
+    title: 'Ravel — Reachability-Based Security Triage',
+    desc: 'Builds a call graph of a whole Python codebase, then keeps only the security-scanner findings that untrusted input can actually reach from a public entry point. On labelled repos it cut 60 warnings to the 7 real bugs: 8.57× the precision of raw scanner output with no real vulnerability dropped. The call graph scores 98.3% precision on the PyCG benchmark. Runs 100% locally. College major project, built with Abhas Sachan and Ayush Sharma.',
+    tech: ['Python', 'Static Analysis', 'Call Graphs', 'Security', 'LLMs'],
+    github: 'https://github.com/shreychechani/Ravel',
+    live: null,
+    color: '#f97316',
   },
   {
     id: 2,
+    title: 'Ravel Security Room — Flip the Switch Hackathon',
+    desc: 'An agent workflow where security findings land in a team chat room: AI agents dismiss unreachable ones with call-graph proof, fix the reachable one on a branch, re-scan to prove the fix, and merge only after a human approves in chat. Built in 4 days on Switch with 136 tests.',
+    tech: ['Python', 'AI Agents', 'Switch', 'Claude Code', 'Security'],
+    github: 'https://github.com/shreychechani/ravel-security-room',
+    live: 'https://www.youtube.com/watch?v=6GzCkDI_PWw',
+    liveLabel: 'Demo Video',
+    color: '#ef4444',
+  },
+  {
+    id: 3,
+    title: 'Opportunity Scout — Job-Hunt Agent',
+    desc: 'A personal job-hunt agent for students. Every morning it finds 3–5 startup and remote AI roles from public job-board APIs, scores fit with a strict rubric, names the person to write to, and drafts a short proof-of-work message that may only claim what is in your profile. It drafts; you send.',
+    tech: ['Python', 'AI Agents', 'LLMs', 'APIs'],
+    github: 'https://github.com/shreychechani/Opportunity-Scout',
+    live: null,
+    color: '#a78bfa',
+  },
+  {
+    id: 4,
+    title: 'Delta Radar — Personal Research Radar',
+    desc: 'Open-source research radar, built in public. Point it at your own work and get the few new papers that matter to it, with every claim linked to the exact sentence it came from. Runs locally with your own model, or inside Claude Code / Cursor via MCP. Work in progress.',
+    tech: ['Python', 'LLMs', 'MCP', 'Research'],
+    github: 'https://github.com/shreychechani/Delta-Radar',
+    live: null,
+    color: '#38bdf8',
+  },
+  {
+    id: 5,
+    title: 'GPT-2 with Sparse Attention + MoE',
+    desc: 'A 29.9M-parameter GPT-2 style model trained from scratch in plain PyTorch on a free Kaggle T4, then improved one change at a time: sliding-window sparse attention, a Mixture of Experts (4 experts, top-2), and DeepSeek-style learned sparse attention, each measured on loss, speed and memory.',
+    tech: ['Python', 'PyTorch', 'Transformers', 'MoE', 'ML'],
+    github: 'https://github.com/shreychechani/GPT2-SparseAttn-MOE',
+    live: null,
+    color: '#10b981',
+  },
+  {
+    id: 6,
     title: 'MeetCut — AI Meeting Intelligence',
     desc: 'AI meeting intelligence platform that turns recordings into summaries, action items, and FAQs using OpenAI Whisper and Groq Llama 3.3-70B. Recall.ai integration for Zoom/Meet/Teams, JWT auth, HMAC-secured webhooks, and automated PDF/email delivery on a React + Node.js + MongoDB Atlas stack.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Express', 'OpenAI', 'Groq'],
+    tech: ['React', 'Node.js', 'MongoDB', 'Express', 'LLMs', 'Groq'],
     github: 'https://github.com/shreychechani/MeetCut',
     live: null,
     color: '#8b5cf6',
   },
   {
-    id: 3,
+    id: 7,
     title: 'Blockchain Land Registry (Web3 DApp)',
     desc: 'Decentralised land registry with 6 modular smart contracts and role-based access control for registration, ownership transfer, and dispute handling. Atomic buy-sell mechanism with ReentrancyGuard protection and IPFS document storage, with 100% coverage across 70+ Hardhat tests.',
     tech: ['Solidity', 'React', 'ethers.js', 'IPFS', 'Hardhat', 'Polygon'],
     github: 'https://github.com/Tusharparihar05/land-registry-web3',
     live: null,
-    color: '#10b981',
+    color: '#14b8a6',
   },
   {
-    id: 4,
+    id: 8,
+    title: 'Emergency Route Finder',
+    desc: 'Flask-based emergency routing system that finds optimal ambulance routes and nearby hospitals using Dijkstra\'s algorithm and Kruskal\'s MST. Visualises routes with Folium maps showing traffic, ETA, and distance.',
+    tech: ['Python', 'Flask', 'Folium', 'Graphs', 'Algorithms'],
+    github: 'https://github.com/shreychechani/Emergency-Route-Finder',
+    live: 'https://emergency-route-finder.onrender.com',
+    color: '#fb7185',
+  },
+  {
+    id: 9,
     title: 'Image Captioning System',
     desc: 'Deep learning-based image captioning system that generates natural language descriptions for images using CNN + LSTM architecture. Trained on image datasets to understand visual features and convert them into meaningful captions.',
-    tech: ['Python', 'TensorFlow', 'Keras', 'CNN', 'LSTM', 'Deep Learning'],
+    tech: ['Python', 'TensorFlow', 'Keras', 'CNN', 'LSTM', 'ML'],
     github: 'https://github.com/shreychechani/Image_Captioning_Project',
     live: null,
     color: '#f59e0b',
@@ -43,7 +89,7 @@ const PROJECTS = [
 ]
 
 // Filter tags shown above the grid
-const FILTERS = ['All', 'Python', 'React', 'Node.js', 'Solidity', 'ML', 'Flask']
+const FILTERS = ['All', 'LLMs', 'AI Agents', 'Security', 'PyTorch', 'Python', 'React', 'Solidity']
 
 function useReveal() {
   const ref = useRef(null)
@@ -162,7 +208,7 @@ export default function Projects() {
                           <polyline points="15,3 21,3 21,9"/>
                           <line x1="10" y1="14" x2="21" y2="3"/>
                         </svg>
-                        Live Demo
+                        {project.liveLabel || 'Live Demo'}
                       </a>
                     )}
                   </div>

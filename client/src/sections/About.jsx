@@ -54,14 +54,15 @@ export default function About() {
               technology.
             </p>
             <p style={{ marginTop: 12 }}>
-              I thrive at the intersection of data and product — building
-              things that actually solve real problems. Currently working as an
-              AI Engineering Intern at Veloce AI, building LLM prompt-optimization
-              and evaluation systems.
+              I like building things that can be measured. At Veloce AI I worked on
+              Reprompt, an LLM pipeline migration and prompt-optimization platform,
+              and at EY on LLM cost optimization for tax-law Q&A. On my own I build
+              Ravel (reachability-based security triage), Delta Radar and
+              Opportunity Scout, and I train small language models from scratch.
             </p>
             <div className="interest-tags">
-              {['Full-Stack Dev','Machine Learning','Blockchain',
-                'Computer Vision','Research','Open Source'].map(tag => (
+              {['AI Engineering','LLM Evaluation','AI Agents','Code Security',
+                'Full-Stack Dev','Research','Open Source'].map(tag => (
                 <span key={tag} className="interest-tag">{tag}</span>
               ))}
             </div>
@@ -78,7 +79,7 @@ export default function About() {
               {[
                 { icon: '📍', label: 'Jaipur, Rajasthan, India' },
                 { icon: '🎓', label: 'B.Tech CS — JKLU, 2023–2027' },
-                { icon: '💼', label: 'AI Engineering Intern @ Veloce AI' },
+                { icon: '💼', label: 'Ex-AI Engineering Intern @ Veloce AI & EY' },
                 { icon: '📧', label: 'shreychechani@gmail.com' },
               ].map(item => (
                 <div key={item.label} className="detail-row">

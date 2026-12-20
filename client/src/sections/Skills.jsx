@@ -135,7 +135,7 @@ export default function Skills() {
         <div className="tech-pills-row reveal delay-5">
           <p className="pills-label">Also familiar with</p>
           <div className="tech-pills">
-            {['TypeScript','Solidity','Flask','SQLAlchemy','LiteLLM','Langfuse','DSPy',
+            {['TypeScript','Solidity','Flask','SQLAlchemy','LiteLLM','Langfuse','DSPy','MCP','Claude Code','Static Analysis',
               'OpenCV','NumPy','Pandas','MySQL','Docker','Linux'].map(t => (
               <span key={t} className="tech-pill">{t}</span>
             ))}

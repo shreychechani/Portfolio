@@ -8,10 +8,10 @@ const WORK = [
   {
     role: 'AI Engineering Intern',
     org: 'Veloce AI',
-    date: 'Aug 2026 – Present',
+    date: 'Aug 2026 – Nov 2026',
     color: '#a78bfa',
     points: [
-      'Building Reprompt, a self-evolving prompt optimizer that migrates multi-stage LLM pipelines to cheaper models via iterative critique-refine loops and three-signal composite scoring.',
+      'Built Reprompt, a self-evolving prompt optimizer that migrates multi-stage LLM pipelines to cheaper models via iterative critique-refine loops and three-signal composite scoring.',
       'Designed a DAG-based Pipeline → Stage data model (SQLAlchemy 2.0) with versioned Migration/Candidate tracking for reproducible optimization runs.',
       'Shipped a full-stack migration platform (FastAPI + React with TypeScript) with DAG-based pipeline visualization, BYOK multi-model support, and 600+ automated tests.',
     ],
@@ -23,7 +23,7 @@ const WORK = [
     date: 'June 2026 – Aug 2026',
     color: '#fbbf24',
     points: [
-      'Built an LLM cost-optimization framework for Taxmann.AI, a RAG tax-research product running a three-stage chain.',
+      'Built an LLM prompt- and cost-optimization pipeline for tax-law Q&A, testing whether cheaper open models can match a frontier model across a three-stage (statutory → judicial → editorial) chain.',
       'Engineered a multi-model evaluation harness (FastAPI + LiteLLM) routing across Gemini, Groq, OpenRouter, and NVIDIA NIM, with DSPy GEPA optimization and LLMLingua-2 context compression.',
       'Designed a three-tier evaluation pipeline — embedding similarity, cross-encoder reranking, and LLM-as-judge — validated against 25 production query traces.',
     ],
@@ -51,7 +51,7 @@ const EDUCATION = [
     color: '#f97316',
     points: [
       'Relevant coursework: Data Structures & Algorithms, Database Management Systems, Computer Networks, Operating Systems, Blockchain Technology.',
-      'Active projects: MeetCut (AI meeting platform), Land Registry Web3.',
+      'Major project: Ravel (reachability-based security triage). Also MeetCut (AI meeting platform), a GPT-2 sparse-attention + MoE study, and Land Registry Web3.',
     ],
     tags: ['DSA', 'DBMS', 'Blockchain', 'Networks'],
   },
