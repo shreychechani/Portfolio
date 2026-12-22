@@ -137,7 +137,7 @@ export default function ReachGraph() {
   const show = (value) => { setTraced(value); setPicked(null) }
 
   let caption = traced
-    ? 'Ravel, my main project, traces every warning back to a public route. Only 7 connect, and those are the 7 real bugs.'
+    ? 'Ravel traces every warning back to a public route. Only 7 connect, and those are the 7 real bugs.'
     : 'A security scanner reports 60 warnings and treats them all alike.'
   if (picked) {
     caption = picked[0] === 'w'

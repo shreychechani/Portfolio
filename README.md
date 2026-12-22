@@ -6,15 +6,15 @@ A personal portfolio website built with React and Vite.
 
 ## Project Description
 
-My portfolio site. The hero is a working model of [Ravel](https://github.com/shreychechani/Ravel), my main project: a rotating 3D graph of 60 security warnings where only the 7 reachable from a public route light up.
+My portfolio site. Every project has its own animation that acts out what it does, step by step. [Ravel](https://github.com/shreychechani/Ravel), my main project, also has a rotating 3D graph of 60 security warnings where only the 7 reachable from a public route light up.
 
 ---
 
 ## Features
 
 - React + Vite, with no UI or animation libraries
-- Interactive 3D call graph in the hero (plain canvas, drag to rotate)
-- Project drawings that animate on scroll and tilt toward the pointer
+- Nine project animations drawn with React and SVG, with clickable steps and pause
+- Interactive 3D call graph for Ravel (plain canvas, drag to rotate)
 - Light and dark themes, saved in localStorage
 - All content in one file, `client/src/data.js`
 - Self-hosted Anek Latin variable font
@@ -40,19 +40,16 @@ Portfolio/
         ├── index.css              # colours, type and layout
         ├── App.jsx
         ├── assets/                # portrait
-        └── components/
-            ├── Header.jsx         # navigation + theme button
-            ├── Hero.jsx
-            ├── ReachGraph.jsx     # interactive hero graph
-            ├── graphLayout.js     # 3D positions and paths
-            ├── drawGraph.js       # projection and drawing
-            ├── Work.jsx
-            ├── visuals.jsx        # drawing for each featured project
-            ├── Panel.jsx          # scroll and tilt effects for the drawings
-            ├── Skills.jsx
-            ├── Experience.jsx
-            ├── About.jsx
-            └── Contact.jsx
+        ├── components/            # page sections
+        │   ├── Hero.jsx           # headline + About me
+        │   ├── Work.jsx           # projects
+        │   ├── ReachGraph.jsx     # 3D graph (graphLayout.js, drawGraph.js)
+        │   └── ...
+        └── scenes/                # one animation per project
+            ├── Stage.jsx          # player: steps, pause, plays on screen
+            ├── Ravel.jsx, SecurityRoom.jsx, Scout.jsx, Attention.jsx, Delta.jsx
+            ├── earlier.jsx        # the four earlier projects
+            └── roads.js           # street map and Dijkstra search
 ```
 
 ---
@@ -89,7 +86,7 @@ npm run lint      # ESLint
 | What | Where |
 |---|---|
 | Projects, experience, skills, education, links | `client/src/data.js` |
-| Hero and About text | `client/src/components/Hero.jsx`, `About.jsx` |
+| Headline and About text | `client/src/components/Hero.jsx` |
 | Colours (light and dark) | top of `client/src/index.css` |
 | Resume | Replace `client/public/Shrey_Chechani_CV.pdf` |
 

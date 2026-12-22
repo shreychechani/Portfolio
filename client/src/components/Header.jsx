@@ -1,10 +1,10 @@
 import { useState } from 'react'
 
 const NAV = [
+  ['About', '#about'],
   ['Projects', '#projects'],
   ['Experience', '#experience'],
   ['Skills', '#skills'],
-  ['About', '#about'],
   ['Contact', '#contact'],
 ]
 

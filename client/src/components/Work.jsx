@@ -1,12 +1,21 @@
 import { FEATURED, MORE, RAVEL } from '../data'
-import Panel from './Panel'
-import { AttentionVisual, DeltaVisual, RoomVisual, ScoutVisual } from './visuals'
+import ReachGraph from './ReachGraph'
+import RavelScene from '../scenes/Ravel'
+import SecurityRoomScene from '../scenes/SecurityRoom'
+import ScoutScene from '../scenes/Scout'
+import AttentionScene from '../scenes/Attention'
+import DeltaScene from '../scenes/Delta'
+import { CaptionScene, LandScene, MeetCutScene, RouteScene } from '../scenes/earlier'
 
-const VISUALS = {
-  'security-room': RoomVisual,
-  scout: ScoutVisual,
-  gpt2: AttentionVisual,
-  delta: DeltaVisual,
+const SCENES = {
+  'security-room': SecurityRoomScene,
+  scout: ScoutScene,
+  gpt2: AttentionScene,
+  delta: DeltaScene,
+  meetcut: MeetCutScene,
+  land: LandScene,
+  route: RouteScene,
+  caption: CaptionScene,
 }
 
 function Dots({ total, real }) {
@@ -34,25 +43,27 @@ export default function Work() {
         <h2 id="projects-title">Projects</h2>
 
         <article className="ravel">
-          <div className="ravel-text">
-            <h3>Ravel</h3>
-            <p className="lead">
-              The graph at the top of this page is Ravel. It finds which security warnings an attacker can actually reach.
-            </p>
-            <p>
-              Scanners read one file at a time, so they bury real bugs in noise. Ravel maps how a whole
-              Python codebase connects, then asks whether outside input can get to each finding. It runs
-              entirely on your machine. My college major project, built with Abhas Sachan and Ayush Sharma.
-            </p>
-            <p className="tech">Python, tree-sitter, NetworkX, FastAPI, Next.js</p>
-            <Links
-              title="Ravel"
-              links={[
-                { label: 'Code on GitHub', href: RAVEL.github },
-                { label: 'Read the benchmark', href: RAVEL.benchmark },
-              ]}
-            />
+          <div className="ravel-top">
+            <div className="feature-text">
+              <h3>Ravel</h3>
+              <p className="lead">Finds which security warnings an attacker can actually reach.</p>
+              <p>
+                Scanners read one file at a time, so they bury real bugs in noise. Ravel maps how a whole
+                Python codebase connects, then asks whether outside input can get to each finding. It runs
+                entirely on your machine. My college major project, built with Abhas Sachan and Ayush Sharma.
+              </p>
+              <p className="tech">Python, tree-sitter, NetworkX, FastAPI, Next.js</p>
+              <Links
+                title="Ravel"
+                links={[
+                  { label: 'Code on GitHub', href: RAVEL.github },
+                  { label: 'Read the benchmark', href: RAVEL.benchmark },
+                ]}
+              />
+            </div>
+            <ReachGraph />
           </div>
+          <RavelScene />
           <div className="ravel-proof">
             <div className="proof-row">
               <p><strong>11.7%</strong> of raw scanner warnings were real bugs</p>
@@ -70,7 +81,7 @@ export default function Work() {
         </article>
 
         {FEATURED.map((p) => {
-          const Visual = VISUALS[p.id]
+          const Scene = SCENES[p.id]
           return (
             <article key={p.id} className="feature">
               <div className="feature-text">
@@ -81,24 +92,26 @@ export default function Work() {
                 <p className="tech">{p.tech}</p>
                 <Links links={p.links} title={p.title} />
               </div>
-              <Panel><Visual /></Panel>
+              <Scene />
             </article>
           )
         })}
 
         <h3 className="more-title">Earlier projects</h3>
-        <ul className="more">
-          {MORE.map((p) => (
-            <li key={p.title}>
-              <h4>{p.title}</h4>
-              <div>
+        <div className="more">
+          {MORE.map((p) => {
+            const Scene = SCENES[p.id]
+            return (
+              <article key={p.id}>
+                <Scene />
+                <h4>{p.title}</h4>
                 <p>{p.text}</p>
                 <p className="tech">{p.tech}</p>
-              </div>
-              <Links links={p.links} title={p.title} />
-            </li>
-          ))}
-        </ul>
+                <Links links={p.links} title={p.title} />
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

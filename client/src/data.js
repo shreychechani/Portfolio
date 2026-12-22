@@ -55,18 +55,21 @@ export const FEATURED = [
 
 export const MORE = [
   {
+    id: 'meetcut',
     title: 'MeetCut',
     text: 'Turns Zoom, Meet and Teams recordings into summaries, action items and FAQs, then emails them out as a PDF.',
     tech: 'React, Node.js, MongoDB, Whisper, Llama 3.3',
     links: [{ label: 'Code', href: 'https://github.com/shreychechani/MeetCut' }],
   },
   {
+    id: 'land',
     title: 'Blockchain land registry',
-    text: 'Six smart contracts that handle registration, ownership transfer and disputes, covered by 70+ tests.',
+    text: 'One place for registration, ownership transfer, liens and disputes, with six modules covered by 70+ tests.',
     tech: 'Solidity, Hardhat, React, IPFS',
     links: [{ label: 'Code', href: 'https://github.com/Tusharparihar05/land-registry-web3' }],
   },
   {
+    id: 'route',
     title: 'Emergency Route Finder',
     text: 'Finds the best ambulance route and nearby hospitals with Dijkstra’s algorithm, drawn on a map.',
     tech: 'Python, Flask, Folium',
@@ -76,6 +79,7 @@ export const MORE = [
     ],
   },
   {
+    id: 'caption',
     title: 'Image captioning',
     text: 'Describes a photo in a sentence, using a CNN to see and an LSTM to write.',
     tech: 'Python, TensorFlow, Keras',
