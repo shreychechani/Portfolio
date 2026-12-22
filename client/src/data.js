@@ -137,6 +137,8 @@ export const EDUCATION = [
 ]
 
 export const CERTIFICATES = [
+  { title: 'Claude Code in Action', issuer: 'Anthropic, 2026', href: 'https://verify.skilljar.com/c/fm4aotaq3vma' },
+  { title: 'Claude Code 101', issuer: 'Anthropic, 2026', href: 'https://verify.skilljar.com/c/9qv73d3vff24' },
   { title: 'Exploring C', issuer: 'Coursera, 2024', href: 'https://coursera.org/share/09a55ad998014b64fbfe983d8be6008e' },
   { title: 'Python Programming', issuer: 'Coursera, 2023', href: 'https://coursera.org/share/38020fc3aa83863bcc4642aff94359e5' },
   { title: 'Introduction to C++', issuer: 'Coding Ninjas, 2023', href: 'https://certificate.codingninjas.com/view/6d8d8f7161b76da7' },
