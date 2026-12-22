@@ -25,7 +25,7 @@ My portfolio site. Every project has its own animation that acts out what it doe
 
 ## Live Site
 
-https://portfolio-client-red.vercel.app/
+https://shreychechani.vercel.app/
 
 ---
 
