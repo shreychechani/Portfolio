@@ -34,7 +34,7 @@ export default function Hero() {
       <div id="about" className="about">
         <div className="about-top">
           <div ref={frame} className="portrait" onPointerMove={tilt} onPointerLeave={rest}>
-            <img src={photo} alt="Shrey Chechani" width="580" height="725" />
+            <img src={photo} alt="Shrey Chechani" width="640" height="800" />
           </div>
           <div>
             <h2>About me</h2>
