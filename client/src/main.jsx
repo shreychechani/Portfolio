@@ -1,15 +1,11 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import { ThemeProvider } from './context/ThemeContext.jsx'
-import 'aos/dist/aos.css'
+import '@fontsource-variable/anek-latin/wdth.css'
 import './index.css'
+import App from './App.jsx'
 
-// ThemeProvider wraps everything so any component can access dark/light mode
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
+    <App />
   </React.StrictMode>,
 )

@@ -6,25 +6,19 @@ A personal portfolio website built with React and Vite.
 
 ## Project Description
 
-A personal portfolio website built from scratch with React. It serves as a living CV — showcasing my experience, skills, projects, research, blockchain work, and certifications, with ways to reach me by email, LinkedIn, or GitHub. The CV is available as a PDF download. The UI features a typewriter effect, smooth scroll animations via AOS, Framer Motion navbar animations, a dark/light mode toggle, and is fully responsive across all devices.
+My portfolio site. The hero is a working model of [Ravel](https://github.com/shreychechani/Ravel), my main project: a graph of 60 security warnings where only the 7 reachable from a public route stay lit. The look comes from Jaipur's painted walls: pink wash, white lime lines, indigo and marigold.
 
 ---
 
 ## Features
 
-- React.js frontend (Vite)
-- Typewriter effect in Hero section (react-type-animation)
-- Scroll animations with AOS
-- Framer Motion navbar with animated active indicator
-- Fully responsive (mobile, tablet, desktop)
-- Dark / Light mode toggle (persisted in localStorage)
-- CV download as PDF
-- Skills categorised: Languages / Frontend / ML–AI / Backend & Tools
-- Animated vertical Experience & Education timeline
-- Certifications & Achievements section
-- Contact section with email, LinkedIn, GitHub, and location
-- Custom cursor
-- Batman logo toggle for dark mode 🦇
+- React + Vite, with no UI or animation libraries
+- Interactive call graph in the hero (SVG, laid out separately for phones)
+- Light and dark themes, saved in localStorage
+- All content in one file, `client/src/data.js`
+- Self-hosted Anek Latin variable font
+- Responsive, keyboard accessible, respects reduced motion
+- Résumé download as PDF
 
 ---
 
@@ -38,28 +32,23 @@ https://portfolio-client-red.vercel.app/
 
 ```
 Portfolio/
-└── client/                      # React.js (Vite)
-    ├── public/
-    │   └── Shrey_Chechani_CV.pdf  # resume served for download
-    ├── src/
-    │   ├── assets/              # profile photo, Batman logo
-    │   ├── components/
-    │   │   ├── Navbar.jsx       # floating pill navbar, Framer Motion
-    │   │   └── Footer.jsx
-    │   ├── sections/
-    │   │   ├── Hero.jsx         # typewriter + photo + resume download
-    │   │   ├── About.jsx        # bento grid
-    │   │   ├── Skills.jsx       # animated skill bars
-    │   │   ├── Projects.jsx     # filter by tech + GitHub/live links
-    │   │   ├── Experience.jsx   # vertical timeline
-    │   │   ├── Certifications.jsx
-    │   │   └── Contact.jsx      # contact details cards
-    │   ├── context/
-    │   │   ├── ThemeContext.jsx # ThemeProvider (dark/light)
-    │   │   └── useTheme.js      # theme context + useTheme hook
-    │   ├── App.jsx
-    │   └── index.css
-    └── package.json
+└── client/                        # React (Vite)
+    ├── public/                    # resume, favicon, link preview image
+    └── src/
+        ├── data.js                # all text, projects, jobs and links
+        ├── index.css              # colours, type and layout
+        ├── App.jsx
+        ├── assets/                # portrait
+        └── components/
+            ├── Header.jsx         # navigation + theme button
+            ├── Hero.jsx
+            ├── ReachGraph.jsx     # interactive hero graph
+            ├── graphLayout.js     # graph positions and paths
+            ├── Work.jsx
+            ├── visuals.jsx        # drawing for each featured project
+            ├── Experience.jsx
+            ├── About.jsx
+            └── Contact.jsx
 ```
 
 ---
@@ -68,7 +57,7 @@ Portfolio/
 
 ### Prerequisites
 
-- Node.js v18+
+- Node.js v20.19+
 - npm v9+
 
 ### Run it
@@ -95,10 +84,9 @@ npm run lint      # ESLint
 
 | What | Where |
 |---|---|
-| Experience & education | `client/src/sections/Experience.jsx` (`WORK`, `EDUCATION`) |
-| Projects | `client/src/sections/Projects.jsx` (`PROJECTS`) |
-| Skills | `client/src/sections/Skills.jsx` (`SKILLS`) |
-| Contact details | `client/src/sections/Contact.jsx` (`CONTACTS`) |
+| Projects, experience, skills, education, links | `client/src/data.js` |
+| Hero and About text | `client/src/components/Hero.jsx`, `About.jsx` |
+| Colours (light and dark) | top of `client/src/index.css` |
 | Resume | Replace `client/public/Shrey_Chechani_CV.pdf` |
 
 ---
@@ -118,11 +106,11 @@ npm run lint      # ESLint
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 19, Vite, Framer Motion, AOS, react-type-animation |
+| Frontend | React 19, Vite |
 | Deployment | Vercel |
 
 ---
 
 Made with ☕ by **Shrey Chechani**  
 B.Tech Computer Science — JK Lakshmipat University, Jaipur  
-[shreychechani@gmail.com](mailto:shreychechani@gmail.com) · [GitHub](https://github.com/shreychechani) · [LinkedIn](https://linkedin.com/in/shrey-chechani-56a28a205)
+[shreychechani@gmail.com](mailto:shreychechani@gmail.com) · [GitHub](https://github.com/shreychechani) · [LinkedIn](https://www.linkedin.com/in/shreychechani)
