@@ -1,4 +1,5 @@
 import { FEATURED, MORE, RAVEL } from '../data'
+import Panel from './Panel'
 import { AttentionVisual, DeltaVisual, RoomVisual, ScoutVisual } from './visuals'
 
 const VISUALS = {
@@ -28,15 +29,15 @@ function Links({ links, title }) {
 
 export default function Work() {
   return (
-    <section id="work" className="work plaster" aria-labelledby="work-title">
+    <section id="projects" className="work plaster" aria-labelledby="projects-title">
       <div className="wrap">
-        <h2 id="work-title">Work</h2>
+        <h2 id="projects-title">Projects</h2>
 
         <article className="ravel">
           <div className="ravel-text">
             <h3>Ravel</h3>
             <p className="lead">
-              The graph above is Ravel. It finds which security warnings an attacker can actually reach.
+              The graph at the top of this page is Ravel. It finds which security warnings an attacker can actually reach.
             </p>
             <p>
               Scanners read one file at a time, so they bury real bugs in noise. Ravel maps how a whole
@@ -80,7 +81,7 @@ export default function Work() {
                 <p className="tech">{p.tech}</p>
                 <Links links={p.links} title={p.title} />
               </div>
-              <div className="feature-visual"><Visual /></div>
+              <Panel><Visual /></Panel>
             </article>
           )
         })}

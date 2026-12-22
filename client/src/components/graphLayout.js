@@ -1,23 +1,20 @@
-// Lays out the hero graph: 60 warnings, of which 7 connect back to a public
-// route. Positions are illustrative; the counts are Ravel's benchmark result.
-
-const ROUTES = { r1: [0, 0.2], r2: [0, 0.5], r3: [0, 0.8] }
-
-const FUNCTIONS = {
-  a: [0.14, 0.13], b: [0.31, 0.25], c: [0.49, 0.33],
-  d: [0.18, 0.47], e: [0.38, 0.53], g: [0.56, 0.64], h: [0.75, 0.55],
-  i: [0.16, 0.8], j: [0.4, 0.76], k: [0.64, 0.86],
-}
-
-const REACHED = {
-  w1: [0.31, 0.06], w2: [0.52, 0.12], w3: [0.71, 0.25], w4: [0.61, 0.46],
-  w5: [0.94, 0.44], w6: [0.34, 0.93], w7: [0.86, 0.8],
-}
+// Builds the hero graph in 3D: 60 warnings around a core of public routes.
+// Only 7 connect back to a route. Positions are illustrative; the counts are
+// Ravel's benchmark result.
 
 // child -> parent, followed back until it reaches a route
 const PARENT = {
   a: 'r1', b: 'a', c: 'b', d: 'r2', e: 'd', g: 'e', h: 'g', i: 'r3', j: 'i', k: 'j',
   w1: 'a', w2: 'b', w3: 'c', w4: 'e', w5: 'h', w6: 'i', w7: 'k',
+}
+
+const FIXED = {
+  r1: [-0.1, 0.13, 0.08], r2: [0.14, -0.02, -0.1], r3: [-0.05, -0.15, 0.04],
+  a: [-0.32, 0.34, 0.2], b: [-0.2, 0.62, -0.12], c: [0.16, 0.78, -0.3],
+  d: [0.42, 0.08, -0.16], e: [0.62, -0.1, 0.18], g: [0.74, 0.22, 0.42], h: [0.6, 0.5, 0.6],
+  i: [-0.28, -0.4, -0.06], j: [-0.12, -0.62, 0.3], k: [0.24, -0.72, 0.46],
+  w1: [-0.78, 0.4, 0.42], w2: [-0.58, 0.8, -0.24], w3: [0.52, 0.86, -0.1],
+  w4: [0.94, -0.3, 0.1], w5: [0.32, 0.4, 0.92], w6: [-0.8, -0.52, -0.2], w7: [0.6, -0.78, 0.22],
 }
 
 const UNREACHED_COUNT = 53
@@ -30,73 +27,67 @@ function seeded(seed) {
   }
 }
 
-const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y)
-
-function curve(p, q, tall) {
-  if (tall) {
-    const m = (p.y + q.y) / 2
-    return `M${p.x} ${p.y}C${p.x} ${m} ${q.x} ${m} ${q.x} ${q.y}`
-  }
-  const m = (p.x + q.x) / 2
-  return `M${p.x} ${p.y}C${m} ${p.y} ${m} ${q.y} ${q.x} ${q.y}`
-}
-
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])
 const depthOf = (id) => (PARENT[id] ? 1 + depthOf(PARENT[id]) : 0)
 
-export function buildGraph(tall) {
-  const width = tall ? 400 : 1200
-  const height = tall ? 560 : 440
-  const pad = 14
-  // On phones the threads run top to bottom instead of left to right
-  const place = ([u, v]) => {
-    const [x, y] = tall ? [v, u] : [u, v]
-    return {
-      x: Math.round(pad + x * (width - 2 * pad)),
-      y: Math.round(pad + y * (height - 2 * pad)),
-    }
-  }
+// A gentle arc between two points, bowed away from the centre
+function arc(p, q, bow, steps = 14) {
+  const mid = p.map((v, n) => ((v + q[n]) / 2) * (1 + bow))
+  return Array.from({ length: steps + 1 }, (_, n) => {
+    const t = n / steps
+    return p.map((v, k) => (1 - t) ** 2 * v + 2 * t * (1 - t) * mid[k] + t * t * q[k])
+  })
+}
 
-  const at = {}
-  for (const [id, uv] of Object.entries({ ...ROUTES, ...FUNCTIONS, ...REACHED })) at[id] = place(uv)
-
-  const threads = Object.entries(PARENT).map(([id, parent]) => ({
-    id, d: curve(at[parent], at[id], tall), depth: depthOf(parent),
-  }))
-
-  // Scatter the rest by best-candidate sampling so they spread evenly
-  const random = seeded(77)
-  const taken = Object.values(at)
+function build() {
+  // Spread the unreachable warnings evenly through a shell around the core
+  const random = seeded(41)
+  const taken = Object.values(FIXED)
   const lost = []
   while (lost.length < UNREACHED_COUNT) {
     let best = null
     let bestGap = -1
-    for (let t = 0; t < 24; t++) {
-      const p = place([0.1 + random() * 0.9, random()])
+    for (let t = 0; t < 20; t++) {
+      const y = random() * 2 - 1
+      const turn = random() * Math.PI * 2
+      const r = 0.62 + random() * 0.5
+      const flat = Math.sqrt(1 - y * y)
+      const p = [Math.cos(turn) * flat * r, y * r, Math.sin(turn) * flat * r]
       const gap = Math.min(...taken.map((q) => dist(p, q)))
       if (gap > bestGap) { best = p; bestGap = gap }
     }
     taken.push(best)
-    lost.push({ id: `u${lost.length}`, ...best })
+    lost.push(best)
   }
 
-  // Tie each one to its nearest earlier neighbour: they connect to each other,
-  // never to a route
-  const reach = tall ? 90 : 135
+  // Each one ties to its nearest earlier neighbours, never to a route
   const loose = []
   lost.forEach((p, n) => {
-    const near = lost.slice(0, n)
+    lost.slice(0, n)
       .map((q) => ({ q, gap: dist(p, q) }))
-      .filter(({ gap }) => gap < reach)
-      .sort((x, y) => x.gap - y.gap)[0]
-    if (near) loose.push({ id: p.id, d: curve(near.q, p, tall) })
+      .filter(({ gap }) => gap < 0.62)
+      .sort((x, y) => x.gap - y.gap)
+      .slice(0, 2)
+      .forEach(({ q }) => loose.push(arc(q, p, 0.08, 6)))
   })
 
-  const pick = (ids) => Object.keys(ids).map((id) => ({ id, ...at[id], depth: depthOf(id) }))
+  const node = (id, kind) => ({ id, kind, at: FIXED[id], depth: depthOf(id) })
+  const ids = Object.keys(FIXED)
   return {
-    width, height, threads, loose, lost,
-    routes: pick(ROUTES), functions: pick(FUNCTIONS), reached: pick(REACHED),
+    loose,
+    threads: Object.entries(PARENT).map(([id, parent]) => ({
+      id, depth: depthOf(parent), points: arc(FIXED[parent], FIXED[id], 0.14),
+    })),
+    nodes: [
+      ...lost.map((at, n) => ({ id: `u${n}`, kind: 'lost', at, depth: 0 })),
+      ...ids.filter((id) => id[0] === 'r').map((id) => node(id, 'route')),
+      ...ids.filter((id) => !'rw'.includes(id[0])).map((id) => node(id, 'fn')),
+      ...ids.filter((id) => id[0] === 'w').map((id) => node(id, 'real')),
+    ],
   }
 }
+
+export const GRAPH = build()
 
 // The ids along the path from a warning back to its route
 export function pathTo(id) {

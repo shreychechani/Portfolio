@@ -6,14 +6,15 @@ A personal portfolio website built with React and Vite.
 
 ## Project Description
 
-My portfolio site. The hero is a working model of [Ravel](https://github.com/shreychechani/Ravel), my main project: a graph of 60 security warnings where only the 7 reachable from a public route stay lit. The look comes from Jaipur's painted walls: pink wash, white lime lines, indigo and marigold.
+My portfolio site. The hero is a working model of [Ravel](https://github.com/shreychechani/Ravel), my main project: a rotating 3D graph of 60 security warnings where only the 7 reachable from a public route light up.
 
 ---
 
 ## Features
 
 - React + Vite, with no UI or animation libraries
-- Interactive call graph in the hero (SVG, laid out separately for phones)
+- Interactive 3D call graph in the hero (plain canvas, drag to rotate)
+- Project drawings that animate on scroll and tilt toward the pointer
 - Light and dark themes, saved in localStorage
 - All content in one file, `client/src/data.js`
 - Self-hosted Anek Latin variable font
@@ -43,9 +44,12 @@ Portfolio/
             ├── Header.jsx         # navigation + theme button
             ├── Hero.jsx
             ├── ReachGraph.jsx     # interactive hero graph
-            ├── graphLayout.js     # graph positions and paths
+            ├── graphLayout.js     # 3D positions and paths
+            ├── drawGraph.js       # projection and drawing
             ├── Work.jsx
             ├── visuals.jsx        # drawing for each featured project
+            ├── Panel.jsx          # scroll and tilt effects for the drawings
+            ├── Skills.jsx
             ├── Experience.jsx
             ├── About.jsx
             └── Contact.jsx

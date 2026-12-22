@@ -4,8 +4,8 @@ import { LINKS } from '../data'
 export default function Hero() {
   return (
     <section className="hero wrap" aria-labelledby="hero-title">
-      <h1 id="hero-title">I build AI that has to prove it works.</h1>
-      <div className="hero-intro">
+      <div className="hero-text">
+        <h1 id="hero-title">I build AI that has to prove it works.</h1>
         <p>
           I’m Shrey, a final-year computer science student in Jaipur. I work on LLM
           evaluation, code security and AI agents, most recently as an AI engineering

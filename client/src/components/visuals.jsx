@@ -9,7 +9,7 @@ export function RoomVisual() {
   return (
     <div className="room" role="img" aria-label="Three findings: two dismissed because no route reaches them, one fixed, re-scanned and approved by a human.">
       {rows.map(([verdict, why, kind], n) => (
-        <div key={n} className={`room-row ${kind}`}>
+        <div key={n} className={`room-row ${kind}`} style={{ '--n': n }}>
           <span className="dot" />
           <strong>{verdict}</strong>
           <span>{why}</span>
@@ -30,6 +30,7 @@ export function ScoutVisual() {
         {Array.from({ length: total }, (_, n) => (
           <rect
             key={n}
+            style={{ '--n': n % cols }}
             className={kept.has(n) ? 'kept' : 'mark'}
             x={(n % cols) * 10 + (kept.has(n) ? 0.5 : 3)}
             y={Math.floor(n / cols) * 10 + (kept.has(n) ? 0.5 : 3)}
@@ -61,7 +62,7 @@ export function AttentionVisual() {
               const r = Math.floor(n / SIZE)
               const c = n % SIZE
               if (c > r) return null
-              return <rect key={n} className={on(r, c) ? 'cell on' : 'cell'} x={c * 10 + 0.75} y={r * 10 + 0.75} width="8.5" height="8.5" />
+              return <rect key={n} style={{ '--n': r }} className={on(r, c) ? 'cell on' : 'cell'} x={c * 10 + 0.75} y={r * 10 + 0.75} width="8.5" height="8.5" />
             })}
           </svg>
           <span>{name}</span>
@@ -83,7 +84,7 @@ export function DeltaVisual() {
       <rect className="claim" x="8" y="42" width="136" height="54" />
       <rect className="claim-text" x="22" y="58" width="104" height="6" />
       <rect className="claim-text" x="22" y="74" width="72" height="6" />
-      <path className="link" d="M144 69C186 69 176 124 218 124" />
+      <path className="link" pathLength="1" d="M144 69C186 69 176 124 218 124" />
     </svg>
   )
 }

@@ -1,19 +1,11 @@
 import photo from '../assets/shrey.webp'
-import { CERTIFICATES, EDUCATION, SKILLS } from '../data'
-
-// A cusped arch, like the windows of Jaipur's old city
-const ARCH = 'M44 510V236A56 56 0 0 1 62 158A54 54 0 0 1 116 100C152 94 186 72 200 34C214 72 248 94 284 100A54 54 0 0 1 338 158A56 56 0 0 1 356 236V510Z'
+import { CERTIFICATES, EDUCATION } from '../data'
 
 export default function About() {
   return (
-    <section id="about" className="about plaster" aria-labelledby="about-title">
+    <section id="about" className="about" aria-labelledby="about-title">
       <div className="wrap about-grid">
-        <svg className="arch" viewBox="0 0 400 510" role="img" aria-label="Portrait of Shrey Chechani">
-          <defs><clipPath id="arch"><path d={ARCH} /></clipPath></defs>
-          <rect className="arch-wall" width="400" height="510" />
-          <image href={photo} x="-8" y="30" width="408" height="510" preserveAspectRatio="xMidYMid slice" clipPath="url(#arch)" />
-          <path className="arch-line" d={ARCH} />
-        </svg>
+        <img className="portrait" src={photo} alt="Shrey Chechani" width="580" height="725" loading="lazy" />
 
         <div className="about-text">
           <h2 id="about-title">About</h2>
@@ -26,15 +18,6 @@ export default function About() {
             fail. I’ve built evaluation pipelines for tax law, moved LLM pipelines onto cheaper models, and
             I’m writing small language models from scratch to understand them properly.
           </p>
-        </div>
-
-        <div className="about-block skills">
-          <h3>What I work with</h3>
-          <dl>
-            {SKILLS.map((s) => (
-              <div key={s.group}><dt>{s.group}</dt><dd>{s.items}</dd></div>
-            ))}
-          </dl>
         </div>
 
         <div className="about-block">

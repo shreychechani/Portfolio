@@ -1,8 +1,9 @@
 import { useState } from 'react'
 
 const NAV = [
-  ['Work', '#work'],
+  ['Projects', '#projects'],
   ['Experience', '#experience'],
+  ['Skills', '#skills'],
   ['About', '#about'],
   ['Contact', '#contact'],
 ]
@@ -15,7 +16,7 @@ export default function Header() {
   const toggle = () => {
     document.documentElement.dataset.theme = next
     document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', next === 'dark' ? '#17133f' : '#f3bdb4')
+      ?.setAttribute('content', next === 'dark' ? '#1c1f24' : '#f1f4f8')
     try { localStorage.setItem('portfolio-theme', next) } catch { /* private mode */ }
     setTheme(next)
   }
