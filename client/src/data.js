@@ -37,9 +37,9 @@ export const SERVICES = [
     problem: 'Is my AI-built app safe?',
     name: 'AI-built app check',
     price: 'From $150',
-    time: 'One app, in about a week. You get a fixed price for the fixes with the report',
-    text: 'You built an app with a tool like Lovable, Cursor or Claude Code. I test it the way a stranger would, then send a plain report of what’s exposed, worst first, and how to fix it.',
-    proof: 'Not sure what you’d get? Read an example first.',
+    time: 'One JavaScript, TypeScript or Python app, in about a week. You get a fixed price for the fixes with the report',
+    text: 'You built an app with a tool like Lovable, Cursor or Claude Code. You share the code, and I read it and test a private copy the way a stranger would. You get a plain report of what I found, worst first, and how to fix it.',
+    proof: 'It finds common, serious mistakes. It can’t promise an app is completely safe, and nobody honestly can.',
     link: { label: 'See an example report', href: '/example-app-check.html' },
   },
   {

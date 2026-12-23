@@ -68,7 +68,7 @@ export function CheckScene() {
       label="Five parts of a sample app are tested as a stranger. Three are exposed. The report lists them worst first, then each is fixed and tested again."
       steps={[
         { at: 0, name: 'List', note: 'Every place your app shows or changes data.' },
-        { at: 3, name: 'Test', note: 'I try each one as a stranger with no login.' },
+        { at: 3, name: 'Test', note: 'On a private copy, I try each one as a stranger with no login.' },
         { at: 9, name: 'Report', note: 'You get the problems in plain words, worst first.' },
         { at: 13, name: 'Fix', note: 'If you want them fixed, I agree a price, fix them and test again.' },
       ]}
