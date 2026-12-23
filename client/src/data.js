@@ -26,9 +26,9 @@ export const SERVICES = [
     problem: 'We do the same task all day.',
     name: 'AI automation',
     price: 'From ₹15,000 or $250',
-    time: 'One to three weeks. The rupee price is for businesses in India',
+    time: 'One workflow, in one to three weeks. The rupee price is for businesses in India',
     text: 'I connect the tools you already use, like WhatsApp, email, forms and sheets. AI reads what comes in and does the routine part, and a person approves anything important before it goes out.',
-    proof: 'Opportunity Scout reads about 3,400 job posts this way and never sends anything by itself.',
+    proof: 'I built Opportunity Scout this way: it reads about 3,400 job posts and never sends anything by itself.',
     link: { label: 'See Opportunity Scout', href: '#scout' },
   },
   {
@@ -37,21 +37,21 @@ export const SERVICES = [
     problem: 'Is my AI-built app safe?',
     name: 'AI-built app check',
     price: 'From $150',
-    time: 'About a week. Fixes are priced separately',
+    time: 'One app, in about a week. You get a fixed price for the fixes with the report',
     text: 'You built an app with a tool like Lovable, Cursor or Claude Code. I test it the way a stranger would, then send a plain report of what’s exposed, worst first, and how to fix it.',
-    proof: 'I built Ravel with two classmates to find the security bugs that matter in Python code. I check other code by hand.',
-    link: { label: 'See Ravel', href: '#ravel' },
+    proof: 'Not sure what you’d get? Read an example first.',
+    link: { label: 'See an example report', href: '/example-app-check.html' },
   },
   {
     id: 'cost-check',
     demo: 'cost',
     problem: 'My AI costs too much.',
     name: 'AI cost check',
-    price: 'From $250',
-    time: 'About a week',
+    price: 'From $200',
+    time: 'One AI feature, in about a week',
     text: 'I run your real prompts on cheaper models and measure the answers side by side. You get a report showing which steps can switch, what that saves, and where quality would drop.',
     proof: 'I built Reprompt for this at Veloce AI, and tested cheaper models on tax law questions at EY.',
-    link: { label: 'See my experience', href: '#experience' },
+    link: { label: 'See an example report', href: '/example-cost-check.html' },
   },
   {
     id: 'website',
@@ -60,47 +60,44 @@ export const SERVICES = [
     name: 'Website for a local business',
     price: 'From ₹15,000',
     time: 'One to two weeks',
-    text: 'For businesses in and around Jaipur. Around five pages that load fast, read well on a phone and make it easy to contact you, live on your own domain. It can feed enquiries straight into an automation.',
-    proof: 'I’ve built React interfaces for Reprompt, MeetCut and a land registry.',
-    link: { label: 'See MeetCut', href: '#meetcut' },
+    text: 'For businesses in and around Jaipur. Up to five pages that load fast, read well on a phone and make it easy to call or message you, live on your own domain.',
+    proof: 'Krunchkin, shown here, is a gift-box brand I started in Jaipur with a friend. I built its website. It’s a draft, so it isn’t taking orders.',
   },
 ]
 
 // Claims a visitor can check, each with its proof
 export const PROOF = [
-  { claim: 'Security scanners raised 60 warnings on two test projects. Ravel cut them to 7, and all 7 were real. It’s a small test that we labelled ourselves.', label: 'Read the benchmark', href: RAVEL.benchmark },
+  { claim: 'What an app check looks like: an example report on a made-up shop app.', label: 'Read the app report', href: '/example-app-check.html' },
+  { claim: 'What a cost check looks like: an example report with made-up numbers, including where a cheaper model failed.', label: 'Read the cost report', href: '/example-cost-check.html' },
   { claim: 'My AI agents fix a security bug, then wait for a person before anything is merged.', label: 'Watch the demo', href: 'https://www.youtube.com/watch?v=6GzCkDI_PWw' },
+  { claim: 'Security scanners raised 60 warnings on two test projects. Ravel cut them to 7, and all 7 were real. It’s a small test that we labelled ourselves.', label: 'Read the benchmark', href: RAVEL.benchmark },
   { claim: 'I passed Anthropic’s Claude Code in Action course.', label: 'Verify the certificate', href: 'https://verify.skilljar.com/c/fm4aotaq3vma' },
-  { claim: 'My code is public, including the parts that aren’t finished.', label: 'Read it on GitHub', href: LINKS.github },
   { claim: 'I interned at EY and Veloce AI in 2026.', label: 'See my LinkedIn', href: LINKS.linkedin },
 ]
 
-export const HONEST = [
-  {
-    title: 'What I can’t show you yet',
-    text: 'Client reviews. I’m new to freelancing, so there are none here, and I won’t make any up. Start with something small and judge me on that.',
-  },
-  {
-    title: 'When I’m the wrong person',
-    text: 'If you need someone full time, support around the clock, or it done by tomorrow. I’ll tell you that on day one, before you’ve paid anything.',
-  },
-  {
-    title: 'What protects you',
-    text: 'You try a working version before you pay the second half. If it doesn’t do what we wrote down, I fix it, or you don’t pay that half.',
-  },
+// These are promises. Only keep the ones you will honour every time.
+export const PROMISES = [
+  { title: 'You see it first', text: 'The first look is free: a few of your messages through an automation, the first thing I find in your app, or one of your prompts on a cheaper model. Pay half only if you like it, and the rest when it’s finished.' },
+  { title: 'You get a finish date', text: 'It’s written down before you pay, and it already allows for my exams.' },
+  { title: 'Your data stays yours', text: 'I work on a copy with names and numbers hidden where I can. I tell you which AI service will read it, never use it for anyone else, and delete it when the work ends. I’m happy to sign an NDA.' },
+  { title: 'I fix it if it breaks', text: 'Fixes are free for 30 days after it goes live, and I reply within a day. After that I can look after it for a small monthly fee.' },
+  { title: 'What I can’t show you yet', text: 'Client reviews. I’m new to freelancing, so there are none here, and I won’t make any up. Start small and judge me on that.' },
+  { title: 'When I’m the wrong person', text: 'If you need someone full time, support around the clock, or it done by tomorrow. I’ll say so before you’ve paid anything.' },
 ]
 
 export const PROCESS = [
-  { title: 'Tell me the problem', text: 'A few lines are enough. I reply within a day with questions, or tell you if I’m not the right person.' },
-  { title: 'Agree the price', text: 'You get one page: what I’ll deliver, what it costs and when it’s done.' },
+  { title: 'Tell me the problem', text: 'A few lines are enough. I reply within a day, then do a small first look for free.' },
+  { title: 'Agree the plan', text: 'You get one page: what I’ll deliver, what it costs and the day it’s done.' },
   { title: 'Watch it take shape', text: 'I send a short update twice a week, with something you can try.' },
-  { title: 'Take it over', text: 'You get the code, the tests and written notes, so your team can run it without me.' },
+  { title: 'Take it over', text: 'You get the code, the logins and a plain guide. I show you how to use it, then fix anything that breaks for 30 days.' },
 ]
 
 export const FAQ = [
-  { q: 'How much time do you have?', a: 'About eight hours a week, alongside my final year of college. I take one project at a time, so yours isn’t competing with another client’s.' },
-  { q: 'How do payments work?', a: 'Half before I start and half once you’ve tried it and it does what we agreed. The price only changes if you ask for something new, and we agree on that first.' },
-  { q: 'Who owns the code?', a: 'You do, once the project is paid for.' },
+  { q: 'You’re a student. Will you have time?', a: 'I work on client projects for about eight hours a week, around college. That’s why I take one project at a time and agree the finish date before you pay.' },
+  { q: 'I’m not technical. What happens after you finish?', a: 'You don’t need to touch the code. I set it up, show you how to use it and leave a plain guide. Fixes are free for 30 days, and after that I can look after it for a monthly fee we agree on.' },
+  { q: 'What if you get a job and stop?', a: 'You’ll have the code, the logins and the guide, so any developer can carry on. If I can’t keep looking after it, I’ll tell you a month ahead and help you hand it over.' },
+  { q: 'How do payments work?', a: 'The first look is free. If you like it, you pay half to go ahead and half when it’s finished and does what we wrote down. The price only changes if you ask for something new.' },
+  { q: 'Who can see my data?', a: 'Me, and the AI service we choose together. I use hidden or made-up details wherever I can, and delete everything when the project ends.' },
   { q: 'What if AI isn’t the answer?', a: 'I’ll say so before you pay anything. Sometimes a simple rule or a spreadsheet does the job better.' },
 ]
 

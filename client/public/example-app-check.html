@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example app check report, Shrey Chechani</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/example.css">
+</head>
+<body>
+<p class="note">Example only. The app and the problems in it are made up, to show you what you’d receive.</p>
+<main>
+<h1>App check: Little Loom, an online craft shop</h1>
+<p class="meta">Built with an AI app builder. Tested on a copy with made-up customers, as a visitor with no login and as an ordinary customer.</p>
+<div class="sum"><p><strong>Don’t launch yet.</strong> Three problems would let a stranger see customers’ details or change what they pay. All three can be fixed. The login and order history work as they should.</p></div>
+
+<h2>What to fix, worst first</h2>
+<div class="find top"><h3>1. The payment key is visible to every visitor</h3>
+<p><strong>What it means:</strong> anyone who opens the page’s code can copy the secret key for your payment account.</p>
+<p><strong>How to fix it:</strong> replace the key today, because the old one must be treated as leaked. Then keep the new one on the server, never in the page.</p></div>
+<div class="find top"><h3>2. Anyone can read the customer list</h3>
+<p><strong>What it means:</strong> names, phone numbers and addresses load without a login.</p>
+<p><strong>How to fix it:</strong> turn on access rules for the customers table, so people can read only their own row. Then test it again as a stranger.</p></div>
+<div class="find high"><h3>3. A buyer can change the price</h3>
+<p><strong>What it means:</strong> the shop trusts the price the browser sends, so a ₹2,000 order could be sent as ₹20.</p>
+<p><strong>How to fix it:</strong> look the price up on the server when the order is placed, and ignore the one from the browser.</p></div>
+<div class="find"><h3>4. There’s no limit on login attempts</h3>
+<p><strong>What it means:</strong> someone could keep guessing passwords. It’s less urgent than the first three.</p>
+<p><strong>How to fix it:</strong> slow down or block repeated wrong attempts.</p></div>
+
+<h2>What passed</h2>
+<ul><li>Customers can’t open another customer’s order history.</li><li>Logging out ends the session.</li></ul>
+
+<h2>What I didn’t test</h2>
+<p>How the shop copes with heavy traffic, the payment company’s own systems, and any part added after this date. No check can promise an app is completely safe. This one tells you what I tried and what I found.</p>
+
+<h2>Next step</h2>
+<p>You can fix these yourself with the notes above, or give the report to any developer. If you’d like me to do it, a fixed price for all four, with a second test afterwards, comes with the report.</p>
+<p><a href="/#contact">Ask for an app check</a></p>
+</main>
+</body>
+</html>

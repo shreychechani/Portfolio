@@ -20,7 +20,7 @@ export default function Contact({ need }) {
       <div className="wrap">
         <h2 id="contact-title">What should we fix first?</h2>
         <p className="lead">
-          Tell me what the problem is, how often it happens and when you need it solved. I reply within a day.
+          Tell me what the problem is, how often it happens and when you need it solved. I reply within a day, and the first look is free.
         </p>
         <p className="contact-email"><a href={`mailto:${LINKS.email}?subject=${subject}`}>{LINKS.email}</a></p>
         <div className="actions">

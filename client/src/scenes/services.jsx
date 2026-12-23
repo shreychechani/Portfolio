@@ -25,7 +25,7 @@ export function AgentScene() {
         const pressed = t > 14.6
         return (
           <div className="ag">
-            <div className="win ag-msg" style={{ opacity: ease(t, 0.3, 0.9), transform: `translateY(${lerp(18, 0, ease(t, 0.3, 0.9))}px)` }}>
+            <div className="win ag-msg">
               <p className="win-head">New WhatsApp message</p>
               <p>{ORDER.map(([text, f], n) => (f === null ? text : <mark key={n} className={t > 3.4 + f * 0.9 ? 'on' : ''}>{text}</mark>))}</p>
             </div>
@@ -99,61 +99,6 @@ export function CheckScene() {
               })}
             </div>
             <p className="sample">A sample app</p>
-          </div>
-        )
-      }}
-    </Stage>
-  )
-}
-
-/* A small website going from boxes to live */
-export function SiteScene() {
-  return (
-    <Stage
-      label="A website planned as grey boxes, filled with words, given colour and type, then put live and shown on a phone."
-      steps={[
-        { at: 0, name: 'Plan', note: 'What each page has to do, before any design.' },
-        { at: 3.5, name: 'Write', note: 'Plain words that say what you sell and how to buy it.' },
-        { at: 8, name: 'Design', note: 'Your colours, your photos, easy to read.' },
-        { at: 11.5, name: 'Live', note: 'On your own domain, and just as good on a phone.' },
-      ]}
-      length={16.5}
-    >
-      {(t) => {
-        const look = ease(t, 8.2, 9.4)
-        const phone = ease(t, 12.2, 13.6)
-        const boxes = (n) => ({ opacity: ease(t, 0.3 + n * 0.45, 0.8 + n * 0.45) })
-        const words = (text, from) => <span className="st-words">{typed(text, t, from, 22)}</span>
-        return (
-          <div className="st">
-            <div className="st-page" style={{ width: `${lerp(100, 42, phone)}%`, minHeight: `${lerp(0, 23, phone)}rem`, '--look': look }}>
-              <p className="st-url">
-                <span>{t < 11.8 ? 'draft' : 'yourshop.in'}</span>
-                <i className="tag good" style={{ opacity: span(t, 11.8, 12.1) }}>Live</i>
-              </p>
-              <div className="st-top" style={boxes(0)}>
-                <strong className="st-box">{words('Fresh bread by 7 every morning', 3.7)}</strong>
-                <span className="st-box st-cta">{words('Order today', 5.4)}</span>
-              </div>
-              <div className="st-row">
-                {['Sourdough', 'Rusk', 'Cakes'].map((item, n) => (
-                  <div key={item} style={boxes(n + 1)}>
-                    <svg viewBox="0 0 90 60" preserveAspectRatio="xMidYMid slice">
-                      <rect width="90" height="60" className="st-grey" />
-                      <g style={{ opacity: look }}>
-                        <rect width="90" height="60" className={`st-shot s${n}`} />
-                        {n === 0 && <><ellipse cx="45" cy="34" rx="28" ry="17" className="st-food" /><path d="M31 27l6 14M42 23l6 20M54 24l5 15" className="st-cut" /></>}
-                        {n === 1 && [0, 1, 2].map((k) => <rect key={k} x={20 + k * 18} y={18 + k * 3} width="13" height="28" rx="5" className="st-food" />)}
-                        {n === 2 && <><path d="M22 46V28h46v18z" className="st-food" /><path d="M22 28h46v7q-6 6-11 0-6 6-12 0-6 6-12 0-6 6-11 0z" className="st-ice" /><path d="M45 28V17" className="st-cut" /></>}
-                      </g>
-                    </svg>
-                    <span className="st-box">{words(item, 6 + n * 0.4)}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="st-foot" style={boxes(4)}><span className="st-box">{words('Neem Street, open till 8', 7)}</span></div>
-            </div>
-            <p className="sample">A made-up bakery</p>
           </div>
         )
       }}

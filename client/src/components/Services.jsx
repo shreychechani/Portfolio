@@ -1,9 +1,20 @@
 import { useState } from 'react'
 import { SERVICES } from '../data'
 import CostDemo from '../scenes/CostDemo'
-import { AgentScene, CheckScene, SiteScene } from '../scenes/services'
+import { AgentScene, CheckScene } from '../scenes/services'
+import desktop from '../assets/krunchkin-desktop.webp'
+import phone from '../assets/krunchkin-phone.webp'
 
-const DEMOS = { cost: CostDemo, agent: AgentScene, check: CheckScene, site: SiteScene }
+function SiteShots() {
+  return (
+    <div className="shots">
+      <img src={desktop} width="1264" height="770" loading="lazy" alt="Krunchkin home page on a computer: a headline about gifts, two buttons and a photo of Jaipur-style gift boxes" />
+      <img src={phone} width="485" height="840" loading="lazy" alt="The same page on a phone" />
+    </div>
+  )
+}
+
+const DEMOS = { cost: CostDemo, agent: AgentScene, check: CheckScene, site: SiteShots }
 
 export default function Services({ onPick }) {
   const [open, setOpen] = useState([SERVICES[0].id])
@@ -36,7 +47,7 @@ export default function Services({ onPick }) {
                         <h4>{s.name}</h4>
                         <p>{s.text}</p>
                         <p><strong>{s.price}.</strong> {s.time}.</p>
-                        <p className="proof">{s.proof} <a href={s.link.href}>{s.link.label}</a></p>
+                        <p className="proof">{s.proof} {s.link && <a href={s.link.href} {...(s.link.href[0] === '/' && { target: '_blank', rel: 'noreferrer' })}>{s.link.label}</a>}</p>
                         <div className="actions">
                           <a className="btn btn-solid" href="#contact" onClick={() => onPick(s.name)}>Start a project</a>
                         </div>

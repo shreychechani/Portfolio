@@ -1,4 +1,4 @@
-import { HONEST, PROOF } from '../data'
+import { PROMISES, PROOF } from '../data'
 
 export default function Proof() {
   return (
@@ -14,8 +14,9 @@ export default function Proof() {
             </li>
           ))}
         </ul>
-        <div className="honest">
-          {HONEST.map((h) => <div key={h.title}><h3>{h.title}</h3><p>{h.text}</p></div>)}
+        <h3 className="promises-title">Before you trust me with your work</h3>
+        <div className="promises">
+          {PROMISES.map((h) => <div key={h.title}><h4>{h.title}</h4><p>{h.text}</p></div>)}
         </div>
       </div>
     </section>

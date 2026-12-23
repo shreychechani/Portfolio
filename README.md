@@ -13,7 +13,7 @@ My portfolio site, written for freelance clients first and recruiters second. Vi
 ## Features
 
 - React + Vite, with no UI or animation libraries
-- Four services, each with its own demo (one is a savings calculator)
+- Four services with demos, a savings calculator and two example reports (`public/example-*.html`)
 - Contact by email, with the chosen service as the subject
 - Headline letters that swell near the cursor, using a variable font
 - Nine project animations drawn with React and SVG, with clickable steps and pause
