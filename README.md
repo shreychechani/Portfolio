@@ -13,7 +13,7 @@ My portfolio site, written for freelance clients first and recruiters second. Vi
 ## Features
 
 - React + Vite, with no UI or animation libraries
-- Three services, each with its own demo (one is a savings calculator)
+- Four services, each with its own demo (one is a savings calculator)
 - Contact form that writes the email for you, with no backend
 - Headline letters that swell near the cursor, using a variable font
 - Nine project animations drawn with React and SVG, with clickable steps and pause
@@ -52,7 +52,7 @@ Portfolio/
         │   └── ...
         └── scenes/                # one animation per project
             ├── Stage.jsx          # player: steps, pause, plays on screen
-            ├── CostDemo.jsx, services.jsx  # the three service demos
+            ├── CostDemo.jsx, services.jsx  # the four service demos
             ├── Ravel.jsx, SecurityRoom.jsx, Scout.jsx, Attention.jsx, Delta.jsx
             ├── earlier.jsx        # the four earlier projects
             └── roads.js           # street map and Dijkstra search

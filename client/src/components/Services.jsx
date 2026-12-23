@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { SERVICES } from '../data'
 import CostDemo from '../scenes/CostDemo'
-import { AgentScene, SiteScene } from '../scenes/services'
+import { AgentScene, CheckScene, SiteScene } from '../scenes/services'
 
-const DEMOS = { cost: CostDemo, agent: AgentScene, site: SiteScene }
+const DEMOS = { cost: CostDemo, agent: AgentScene, check: CheckScene, site: SiteScene }
 
 export default function Services({ onPick }) {
   const [open, setOpen] = useState([SERVICES[0].id])

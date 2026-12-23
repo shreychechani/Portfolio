@@ -11,15 +11,37 @@ export const LINKS = {
 // The big headline, one entry per line
 export const HEADLINE = ['I make AI', 'useful.']
 export const INTRO =
-  'I build AI agents, cut what AI costs to run, and make websites for small teams. You get a fixed price before I start.'
+  'I automate the work your team repeats, check apps built with AI, and cut what AI costs to run. You get a fixed price before I start.'
 
 // `demo` picks the animation in components/Services.jsx
 export const SERVICES = [
   {
-    id: 'audit',
+    id: 'automation',
+    demo: 'agent',
+    problem: 'We do the same task all day.',
+    name: 'AI automation',
+    price: 'From ₹15,000 or $250',
+    time: 'One to three weeks. The rupee price is for businesses in India',
+    text: 'I connect the tools you already use, like WhatsApp, email, forms and sheets. AI reads what comes in and does the routine part, and a person approves anything important before it goes out.',
+    proof: 'Opportunity Scout reads about 3,400 job posts this way and never sends anything by itself.',
+    link: { label: 'See Opportunity Scout', href: '#scout' },
+  },
+  {
+    id: 'app-check',
+    demo: 'check',
+    problem: 'Is my AI-built app safe?',
+    name: 'AI-built app check',
+    price: 'From $150',
+    time: 'About a week. Fixes are priced separately',
+    text: 'You built an app with a tool like Lovable, Cursor or Claude Code. I test it the way a stranger would, then send a plain report of what’s exposed, worst first, and how to fix it.',
+    proof: 'I built Ravel with two classmates to find the security bugs that matter in Python code. I check other code by hand.',
+    link: { label: 'See Ravel', href: '#ravel' },
+  },
+  {
+    id: 'cost-check',
     demo: 'cost',
     problem: 'My AI costs too much.',
-    name: 'AI cost and quality check',
+    name: 'AI cost check',
     price: 'From $250',
     time: 'About a week',
     text: 'I run your real prompts on cheaper models and measure the answers side by side. You get a report showing which steps can switch, what that saves, and where quality would drop.',
@@ -27,24 +49,13 @@ export const SERVICES = [
     link: { label: 'See my experience', href: '#experience' },
   },
   {
-    id: 'agent',
-    demo: 'agent',
-    problem: 'We do the same task all day.',
-    name: 'AI agents and document search',
-    price: 'From $600',
-    time: 'Two to three weeks',
-    text: 'An agent that reads your messages, forms or files and does the routine part. It asks a person before anything important goes out. You also get tests and a written handover.',
-    proof: 'Opportunity Scout reads about 3,400 job posts this way and never sends anything by itself.',
-    link: { label: 'See Opportunity Scout', href: '#scout' },
-  },
-  {
     id: 'website',
     demo: 'site',
     problem: 'My website lets me down.',
-    name: 'Business website',
+    name: 'Website for a local business',
     price: 'From ₹15,000',
     time: 'One to two weeks',
-    text: 'Around five pages that load fast, read well on a phone and make it easy to contact you. I put it live on your own domain and show you how to update it.',
+    text: 'For businesses in and around Jaipur. Around five pages that load fast, read well on a phone and make it easy to contact you, live on your own domain. It can feed enquiries straight into an automation.',
     proof: 'I’ve built React interfaces for Reprompt, MeetCut and a land registry.',
     link: { label: 'See MeetCut', href: '#meetcut' },
   },

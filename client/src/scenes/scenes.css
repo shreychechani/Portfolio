@@ -55,6 +55,14 @@
 .ag-end { display: flex; align-items: center; gap: 1rem; }
 .ag-btn { padding: 0.8rem 1.2rem 0.65rem; background: var(--ink); color: var(--ground); font-weight: 650; line-height: 1; }
 .ag-btn.on { background: var(--real); color: var(--on-tag); }
+.ck { display: grid; grid-template-rows: 1fr auto; gap: 0.6rem; height: 100%; }
+.ck-rows { position: relative; }
+.ck-row { position: absolute; inset-inline: 0; height: calc(20% - 0.6rem); display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; column-gap: 1rem; padding: 0.3rem 0.9rem; border-left: 6px solid var(--rule); }
+.ck-row.bad { border-color: var(--real); } .ck-row.good { border-color: var(--thread); }
+.ck-row strong { font-size: 1.125rem; font-weight: 650; }
+.ck-row span { grid-row: 2; min-height: 1.35em; color: var(--ink-soft); }
+.ck-row .tag { grid-area: 1 / 2 / 3; }
+.ck-row b { position: absolute; inset: auto 0 0; height: 4px; background: var(--thread); transform-origin: left; }
 .st { display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 0.5rem; height: 100%; }
 .st-page { display: flex; flex-direction: column; container-type: inline-size; background: var(--plaster); }
 .st-url { display: flex; align-items: center; justify-content: space-between; min-height: 2.6rem; padding: 0.3rem 0.6rem 0.2rem 0.9rem; border-bottom: 2px solid var(--panel); color: var(--ink-soft); white-space: nowrap; }

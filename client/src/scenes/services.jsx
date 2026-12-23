@@ -26,7 +26,7 @@ export function AgentScene() {
         return (
           <div className="ag">
             <div className="win ag-msg" style={{ opacity: ease(t, 0.3, 0.9), transform: `translateY(${lerp(18, 0, ease(t, 0.3, 0.9))}px)` }}>
-              <p className="win-head">New message</p>
+              <p className="win-head">New WhatsApp message</p>
               <p>{ORDER.map(([text, f], n) => (f === null ? text : <mark key={n} className={t > 3.4 + f * 0.9 ? 'on' : ''}>{text}</mark>))}</p>
             </div>
             <dl className="ag-fields">
@@ -45,6 +45,60 @@ export function AgentScene() {
               </span>
               <span className="sample" style={{ opacity: span(t, 15, 15.4) }}>Order added to the sheet</span>
             </p>
+          </div>
+        )
+      }}
+    </Stage>
+  )
+}
+
+/* An app tested as a stranger, then reported and fixed */
+const PARTS = [
+  // name, what the test finds, whether it is a problem, place in the report
+  ['Customer list', 'Anyone can read it', true, 1],
+  ['Login', 'Works as it should', false, 3],
+  ['Payment key', 'Visible to every visitor', true, 0],
+  ['Order history', 'Only the owner sees it', false, 4],
+  ['Product prices', 'Anyone can change them', true, 2],
+]
+
+export function CheckScene() {
+  return (
+    <Stage
+      label="Five parts of a sample app are tested as a stranger. Three are exposed. The report lists them worst first, then each is fixed and tested again."
+      steps={[
+        { at: 0, name: 'List', note: 'Every place your app shows or changes data.' },
+        { at: 3, name: 'Test', note: 'I try each one as a stranger with no login.' },
+        { at: 9, name: 'Report', note: 'You get the problems in plain words, worst first.' },
+        { at: 13, name: 'Fix', note: 'If you want them fixed, I agree a price, fix them and test again.' },
+      ]}
+      length={18}
+    >
+      {(t) => {
+        const sort = ease(t, 9.3, 10.4)
+        return (
+          <div className="ck">
+            <div className="ck-rows">
+              {PARTS.map(([name, result, bad, place], n) => {
+                const start = 3.3 + n * 1.05
+                const tested = t > start + 0.75
+                const fixed = bad && t > 13.8 + place * 0.9
+                const state = !tested ? '' : bad && !fixed ? 'bad' : 'good'
+                return (
+                  <div
+                    key={name}
+                    className={`win ck-row ${state}`}
+                    style={{ top: `${lerp(n, place, sort) * 20}%`, opacity: ease(t, 0.3 + n * 0.35, 0.8 + n * 0.35) * (bad ? 1 : 1 - 0.5 * sort) }}
+                  >
+                    <strong>{name}</strong>
+                    <span>{fixed ? 'Closed, and tested again' : tested ? result : t > start ? 'Trying without a login…' : ''}</span>
+                    {tested && <i className={`tag ${state === 'bad' ? 'real' : 'good'}`}>{fixed ? 'Fixed' : bad ? 'Exposed' : 'Safe'}</i>}
+                    {t > start && !tested && <b style={{ transform: `scaleX(${span(t, start, start + 0.75)})` }} />}
+                  </div>
+                )
+              })}
+            </div>
+            <p className="sample">A sample app</p>
           </div>
         )
       }}
