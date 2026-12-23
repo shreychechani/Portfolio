@@ -12,7 +12,7 @@ import Faq from './components/Faq'
 import Contact from './components/Contact'
 
 export default function App() {
-  // Which service the visitor picked, so the contact form starts with it
+  // Which service the visitor picked, so the email subject can name it
   const [need, setNeed] = useState('')
 
   return (
@@ -29,7 +29,7 @@ export default function App() {
         <Skills />
         <Education />
         <Faq />
-        <Contact need={need} setNeed={setNeed} />
+        <Contact need={need} />
       </main>
     </>
   )

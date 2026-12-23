@@ -15,7 +15,6 @@
   --on-tag: #0b1f3f;
   --block: #0a2a66;
   --block-text: #ffffff;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9' fill='none' stroke='%23ffffff' stroke-width='2.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
 }
 
 [data-theme='dark'] {
@@ -250,32 +249,17 @@ a:hover { color: var(--thread); }
 .contact { background: var(--block); color: var(--block-text); padding-bottom: 2rem; }
 .contact a:hover { color: inherit; text-decoration-thickness: 4px; }
 .contact :focus-visible { outline-color: var(--block-text); }
-.contact-grid { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
-.contact form { display: grid; gap: 1.5rem; }
-.contact label { display: grid; gap: 0.4rem; font-weight: 600; }
-.contact :is(input, select, textarea) {
-  width: 100%; min-height: 52px; padding: 0.75rem 0.9rem 0.6rem;
-  border: 2px solid var(--block-text); border-radius: 0; background: transparent; color: inherit;
-  font: 500 1.125rem/1.4 var(--font);
-}
-.contact select { appearance: none; padding-right: 2.5rem; background: no-repeat right 1rem center / 14px 9px var(--chevron); }
-.contact option { background: var(--ground); color: var(--ink); }
-.contact textarea { resize: vertical; }
-.contact ::placeholder { color: inherit; opacity: 0.72; }
-.brief-pair { display: grid; gap: 1.5rem; }
-.brief-error { margin-top: -1rem; font-weight: 650; }
-.brief-error:empty { display: none; }
+.contact .lead { margin-top: 1.25rem; max-width: 46ch; }
 .contact .btn-solid { background: var(--block-text); border-color: var(--block-text); color: var(--block); }
 .contact .btn-solid:hover { background: transparent; color: inherit; }
-.contact-email { max-width: none; margin-block: 1.25rem 0.75rem; font-size: clamp(1.45rem, 2.2vw, 1.9rem); font-weight: 650; }
-.contact .links button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 600 1.125rem/1.5 var(--font); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; cursor: pointer; }
+.contact-email { max-width: none; margin-block: 2.5rem 1.75rem; font-size: clamp(1.45rem, 5.4vw, 4.25rem); font-weight: 650; font-stretch: 108%; letter-spacing: -0.02em; line-height: 1.2; }
+.contact-email a { text-decoration-thickness: 0.06em; }
 .contact footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 5rem; }
 .contact footer > a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 701px) {
   .header { flex-wrap: nowrap; gap: 2.25rem; padding-top: 1.25rem; }
   .header-nav { order: 0; width: auto; margin-left: auto; gap: 2rem; }
-  .brief-pair { grid-template-columns: 1fr 1fr; }
   .graph canvas { height: 34rem; }
   .graph figcaption { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; }
   .graph figcaption p { min-height: 3em; }
@@ -295,8 +279,7 @@ a:hover { color: var(--thread); }
   .process li { display: block; }
   .process li::before { display: block; margin-bottom: 1rem; font-size: 5rem; }
   .faq .wrap { grid-template-columns: 1fr 1.6fr; column-gap: 5rem; }
-  .contact-grid { grid-template-columns: 1.35fr 1fr; column-gap: 6rem; }
-  .contact-side { padding-top: 1.9rem; }
+
   .contact { padding-top: 7rem; }
   .about-top { grid-template-columns: 15rem 1fr; gap: 1.5rem; align-items: end; }
   .hero { grid-template-columns: 1.12fr 1fr; align-items: start; column-gap: 4.5rem; padding-block: 3rem 6rem; }

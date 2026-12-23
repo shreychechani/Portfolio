@@ -14,7 +14,7 @@ My portfolio site, written for freelance clients first and recruiters second. Vi
 
 - React + Vite, with no UI or animation libraries
 - Four services, each with its own demo (one is a savings calculator)
-- Contact form that writes the email for you, with no backend
+- Contact by email, with the chosen service as the subject
 - Headline letters that swell near the cursor, using a variable font
 - Nine project animations drawn with React and SVG, with clickable steps and pause
 - Interactive 3D call graph for Ravel (plain canvas, drag to rotate)

@@ -1,90 +1,43 @@
-import { useRef, useState } from 'react'
-import { LINKS, SERVICES, UPDATED } from '../data'
+import { useState } from 'react'
+import { LINKS, UPDATED } from '../data'
 
-const OTHER = ['Something else', 'A job or internship']
+export default function Contact({ need }) {
+  const [status, setStatus] = useState('Copy address')
+  const subject = encodeURIComponent(need || 'A project for you')
 
-export default function Contact({ need, setNeed }) {
-  const [name, setName] = useState('')
-  const [problem, setProblem] = useState('')
-  const [when, setWhen] = useState('')
-  const [error, setError] = useState('')
-  const [copied, setCopied] = useState('')
-  const box = useRef(null)
-
-  const topic = need || SERVICES[0].name
-  const who = name.trim()
-  const details = [`What I need: ${topic}`, when.trim() && `When: ${when.trim()}`].filter(Boolean).join('\n')
-  const message = ['Hi Shrey,', problem.trim(), details, who].filter(Boolean).join('\n\n')
-
-  const ready = () => {
-    if (problem.trim()) { setError(''); return true }
-    setError('Add a line about the problem first.')
-    box.current.focus()
-    return false
-  }
-  const send = (e) => {
-    e.preventDefault()
-    if (!ready()) return
-    const subject = who ? `${topic}, from ${who}` : topic
-    window.location.href = `mailto:${LINKS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replaceAll('\n', '\r\n'))}`
-  }
-  const copy = async (what, text) => {
+  const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text)
-      setCopied(what)
+      await navigator.clipboard.writeText(LINKS.email)
+      setStatus('Copied')
     } catch {
-      setCopied('failed')
+      setStatus('Select the address to copy it')
     }
-    setTimeout(() => setCopied(''), 2500)
+    setTimeout(() => setStatus('Copy address'), 2500)
   }
 
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="wrap">
         <h2 id="contact-title">What should we fix first?</h2>
-        <div className="contact-grid">
-          <form onSubmit={send} noValidate>
-            <label>
-              I need
-              <select value={topic} onChange={(e) => setNeed(e.target.value)}>
-                {[...SERVICES.map((s) => s.name), ...OTHER].map((o) => <option key={o}>{o}</option>)}
-              </select>
-            </label>
-            <label>
-              The problem
-              <textarea
-                ref={box} rows="4" value={problem} onChange={(e) => setProblem(e.target.value)}
-                aria-invalid={Boolean(error)} aria-describedby="brief-error"
-                placeholder="We get 80 enquiries a day and copy each one into a sheet by hand."
-              />
-            </label>
-            <p id="brief-error" className="brief-error" role="alert">{error}</p>
-            <div className="brief-pair">
-              <label>Your name<input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label>
-              <label>When you need it<input type="text" value={when} onChange={(e) => setWhen(e.target.value)} placeholder="By the end of February" /></label>
-            </div>
-            <div className="actions">
-              <button className="btn btn-solid" type="submit">Open in my email app</button>
-              <button className="btn" type="button" onClick={() => ready() && copy('message', message)}>
-                {copied === 'message' ? 'Copied' : 'Copy message'}
-              </button>
-            </div>
-          </form>
-          <div className="contact-side">
-            <p className="lead">Or write to me directly. I reply within a day.</p>
-            <p className="contact-email"><a href={`mailto:${LINKS.email}`}>{LINKS.email}</a></p>
-            <p className="links">
-              <button type="button" onClick={() => copy('address', LINKS.email)}>{copied === 'address' ? 'Copied' : 'Copy address'}</button>
-              <a href={LINKS.resume} download>Download résumé</a>
-            </p>
-            <p role="status">{copied === 'failed' ? 'Copying is blocked in this browser. Select the address to copy it.' : ''}</p>
-          </div>
+        <p className="lead">
+          Tell me what the problem is, how often it happens and when you need it solved. I reply within a day.
+        </p>
+        <p className="contact-email"><a href={`mailto:${LINKS.email}?subject=${subject}`}>{LINKS.email}</a></p>
+        <div className="actions">
+          <a
+            className="btn btn-solid" target="_blank" rel="noreferrer"
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${LINKS.email}&su=${subject}`}
+          >
+            Write in Gmail
+          </a>
+          <button className="btn" type="button" onClick={copy} aria-live="polite">{status}</button>
         </div>
         <footer>
           <p className="links">
             <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={LINKS.x} target="_blank" rel="noreferrer">X</a>
+            <a href={LINKS.resume} download>Résumé</a>
           </p>
           <p>Shrey Chechani, Jaipur, India. Updated {UPDATED}.</p>
           <a href="#top">Back to top</a>
