@@ -35,7 +35,8 @@ export default function Header() {
   }
 
   return (
-    <header className="header wrap band" id="top">
+    <div className="band">
+    <header className="header wrap" id="top">
       <a className="header-name" href="#top">Shrey Chechani</a>
       <nav className="header-nav" aria-label="Sections">
         {NAV.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
@@ -53,5 +54,6 @@ export default function Header() {
         </svg>
       </button>
     </header>
+    </div>
   )
 }

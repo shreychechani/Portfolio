@@ -1,4 +1,5 @@
 * { box-sizing: border-box; margin: 0; }
+:root { color-scheme: only light; }
 body { font: 1.0625rem/1.55 system-ui, sans-serif; background: #f5f8fc; color: #0b1f3f; }
 .note { padding: 0.9rem 1.25rem; background: #ff6a2b; color: #0b1f3f; font-weight: 650; text-align: center; }
 main { width: min(100% - 2.5rem, 50rem); margin: 3rem auto 5rem; }

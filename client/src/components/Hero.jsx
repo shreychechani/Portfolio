@@ -17,7 +17,8 @@ export default function Hero() {
   }
 
   return (
-    <section className="hero wrap band" aria-labelledby="hero-title">
+    <section className="band hero-band" aria-labelledby="hero-title">
+    <div className="hero wrap">
       <div className="hero-text">
         <Headline id="hero-title" />
         <p>{INTRO}</p>
@@ -59,6 +60,7 @@ export default function Hero() {
           so you can see how well it works before you rely on it.
         </p>
       </div>
+    </div>
     </section>
   )
 }

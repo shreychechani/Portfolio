@@ -21,8 +21,10 @@
     <script>
       // Apply the saved theme before first paint to avoid a flash of the wrong one
       (function () {
-        var theme = 'light'
-        try { if (localStorage.getItem('portfolio-theme') === 'dark') theme = 'dark' } catch (e) {}
+        // The visitor's own choice first, then whatever their device is set to
+        var theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        try { theme = localStorage.getItem('portfolio-theme') || theme } catch (e) {}
+        if (theme !== 'dark') theme = 'light'
         document.documentElement.setAttribute('data-theme', theme)
       })()
     </script>
