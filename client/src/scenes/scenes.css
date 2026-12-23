@@ -74,6 +74,7 @@
 .rv-row .code { color: var(--ink-soft); white-space: nowrap; font-size: 0.8125rem; }
 .rv .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--node); transition: background 0.3s, transform 0.3s; }
 .rv .hit .dot { background: var(--real); transform: scale(1.35); }
+.rv-right > * { min-width: 0; }
 .rv-right { display: grid; grid-template-rows: auto 1fr; gap: 1.25rem; min-width: 0; }
 .rv-paths { display: grid; gap: 0.7rem; }
 .rv-path, .rv-hop { display: flex; align-items: center; min-width: 0; }
@@ -252,4 +253,18 @@
   .paper.open { padding: 0.9rem; }
   .dl-learn > div > * { font-size: 0.9rem; padding-inline: 0.6rem; }
   .mc-line { font-size: 1rem; }
+}
+@media (max-width: 400px) {
+  .stage-steps button { font-size: 0.82rem; }
+}
+@media (max-width: 350px) {
+  .stage:has(.rv) .stage-view { height: 50rem; }
+  .stage-view { padding: 0.7rem; }
+  .stage-steps button { font-size: 0.72rem; }
+  .rv-row { gap: 0.4rem; padding-inline: 0.6rem; }
+  .rv-row strong { font-size: 0.875rem; }
+  .rv-row .code, .node { font-size: 0.62rem; }
+  .rv-code .code { font-size: 0.6rem; }
+  .rv-right { grid-template-columns: minmax(0, 1fr); }
+  .wire { width: 0.45rem; }
 }

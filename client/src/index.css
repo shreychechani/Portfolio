@@ -104,7 +104,8 @@ a:hover { color: var(--thread); }
 .theme-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border: 0; background: none; color: inherit; cursor: pointer; }
 
 /* Hero */
-.hero { display: grid; gap: 3rem; padding-block: 2rem 4rem; }
+/* Overlap the header by a pixel so no hairline shows between the two navy bands */
+.hero { position: relative; margin-top: -1px; display: grid; gap: 3rem; padding-block: 2rem 4rem; }
 .hero h1 {
   font-size: min(21vw, 9rem);
   font-variation-settings: 'wdth' 108, 'wght' 760;
@@ -241,7 +242,7 @@ a:hover { color: var(--thread); }
 .plain li { padding-block: 0.85rem 0.7rem; border-top: 2px solid var(--rule); }
 .plain strong { font-weight: 650; }
 .plain strong, .plain span { display: block; }
-.plain a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 650; }
+.plain a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
 
 /* Skills */
 .skills dl { margin-top: 2.5rem; }
@@ -302,13 +303,17 @@ a:hover { color: var(--thread); }
   .job { grid-template-columns: 17rem 1fr; column-gap: 5rem; }
 }
 
+/* Everything is sized in rem, so big monitors get a bigger page, not a thin column */
+@media (min-width: 1800px) { html { font-size: 115%; } }
+@media (min-width: 2400px) { html { font-size: 145%; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
 
 @media (max-width: 350px) {
-  .header-nav { font-size: 1rem; }
+  .header-nav { font-size: 0.875rem; }
   .btn { padding-inline: 1.1rem; }
   .switch button { padding-inline: 0.5rem; font-size: 1rem; }
 }
