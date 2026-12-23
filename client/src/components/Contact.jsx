@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { LINKS, SERVICES } from '../data'
+import { LINKS, SERVICES, UPDATED } from '../data'
 
 const OTHER = ['Something else', 'A job or internship']
 
@@ -86,7 +86,7 @@ export default function Contact({ need, setNeed }) {
             <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={LINKS.x} target="_blank" rel="noreferrer">X</a>
           </p>
-          <p>Shrey Chechani, Jaipur, India</p>
+          <p>Shrey Chechani, Jaipur, India. Updated {UPDATED}.</p>
           <a href="#top">Back to top</a>
         </footer>
       </div>

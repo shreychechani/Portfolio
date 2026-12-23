@@ -46,6 +46,7 @@ Portfolio/
         ├── components/            # page sections
         │   ├── Hero.jsx           # headline (Headline.jsx) + About me
         │   ├── Services.jsx       # problems I solve, with prices
+        │   ├── Proof.jsx          # claims with links to check them
         │   ├── Process.jsx, Faq.jsx, Contact.jsx
         │   ├── Work.jsx           # projects
         │   ├── ReachGraph.jsx     # 3D graph (graphLayout.js, drawGraph.js)
@@ -92,7 +93,7 @@ npm run lint      # ESLint
 | What | Where |
 |---|---|
 | Projects, experience, skills, education, links | `client/src/data.js` |
-| Headline, services, prices, steps, questions | `client/src/data.js` |
+| Headline, services, prices, proof, promises, steps, questions | `client/src/data.js` |
 | About text | `client/src/components/Hero.jsx` |
 | Colours (light and dark) | top of `client/src/index.css` |
 | Resume | Replace `client/public/Shrey_Chechani_CV.pdf` |

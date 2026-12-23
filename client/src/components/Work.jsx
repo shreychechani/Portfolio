@@ -71,12 +71,13 @@ export default function Work() {
               <Dots total={60} real={7} />
             </div>
             <div className="proof-row">
-              <p><strong>100%</strong> of what Ravel kept was real, with none missed</p>
+              <p><strong>100%</strong> of what Ravel kept was real, and it dropped no real warning</p>
               <Dots total={7} real={7} />
             </div>
             <p className="note">
-              Measured on two labelled repos, so it is a small benchmark. The call graph underneath scores
-              98.3% precision on the public PyCG benchmark.
+              Measured on two repos that we labelled ourselves, so treat it as an early signal. Ravel only
+              filters, so it can’t find a bug the scanners missed. The call graph underneath scores 98.3%
+              precision on the public PyCG benchmark.
             </p>
           </div>
         </article>

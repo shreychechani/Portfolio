@@ -3,6 +3,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Services from './components/Services'
 import Process from './components/Process'
+import Proof from './components/Proof'
 import Work from './components/Work'
 import Experience from './components/Experience'
 import Skills from './components/Skills'
@@ -21,6 +22,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Services onPick={setNeed} />
+        <Proof />
         <Process />
         <Work />
         <Experience />

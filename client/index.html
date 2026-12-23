@@ -16,17 +16,14 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- The site has its own themes, so stop mobile browsers auto-darkening it -->
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#1c1f24" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a2a66" />
     <script>
       // Apply the saved theme before first paint to avoid a flash of the wrong one
       (function () {
-        var theme = 'dark'
-        try { if (localStorage.getItem('portfolio-theme') === 'light') theme = 'light' } catch (e) {}
+        var theme = 'light'
+        try { if (localStorage.getItem('portfolio-theme') === 'dark') theme = 'dark' } catch (e) {}
         document.documentElement.setAttribute('data-theme', theme)
-        if (theme === 'light') {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f1f4f8')
-        }
       })()
     </script>
   </head>

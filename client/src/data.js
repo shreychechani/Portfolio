@@ -8,6 +8,11 @@ export const LINKS = {
   resume: '/Shrey_Chechani_CV.pdf',
 }
 
+export const RAVEL = {
+  github: 'https://github.com/shreychechani/Ravel',
+  benchmark: 'https://github.com/shreychechani/Ravel/blob/main/docs/BENCHMARK.md',
+}
+
 // The big headline, one entry per line
 export const HEADLINE = ['I make AI', 'useful.']
 export const INTRO =
@@ -61,6 +66,30 @@ export const SERVICES = [
   },
 ]
 
+// Claims a visitor can check, each with its proof
+export const PROOF = [
+  { claim: 'Security scanners raised 60 warnings on two test projects. Ravel cut them to 7, and all 7 were real. It’s a small test that we labelled ourselves.', label: 'Read the benchmark', href: RAVEL.benchmark },
+  { claim: 'My AI agents fix a security bug, then wait for a person before anything is merged.', label: 'Watch the demo', href: 'https://www.youtube.com/watch?v=6GzCkDI_PWw' },
+  { claim: 'I passed Anthropic’s Claude Code in Action course.', label: 'Verify the certificate', href: 'https://verify.skilljar.com/c/fm4aotaq3vma' },
+  { claim: 'My code is public, including the parts that aren’t finished.', label: 'Read it on GitHub', href: LINKS.github },
+  { claim: 'I interned at EY and Veloce AI in 2026.', label: 'See my LinkedIn', href: LINKS.linkedin },
+]
+
+export const HONEST = [
+  {
+    title: 'What I can’t show you yet',
+    text: 'Client reviews. I’m new to freelancing, so there are none here, and I won’t make any up. Start with something small and judge me on that.',
+  },
+  {
+    title: 'When I’m the wrong person',
+    text: 'If you need someone full time, support around the clock, or it done by tomorrow. I’ll tell you that on day one, before you’ve paid anything.',
+  },
+  {
+    title: 'What protects you',
+    text: 'You try a working version before you pay the second half. If it doesn’t do what we wrote down, I fix it, or you don’t pay that half.',
+  },
+]
+
 export const PROCESS = [
   { title: 'Tell me the problem', text: 'A few lines are enough. I reply within a day with questions, or tell you if I’m not the right person.' },
   { title: 'Agree the price', text: 'You get one page: what I’ll deliver, what it costs and when it’s done.' },
@@ -70,15 +99,10 @@ export const PROCESS = [
 
 export const FAQ = [
   { q: 'How much time do you have?', a: 'About eight hours a week, alongside my final year of college. I take one project at a time, so yours isn’t competing with another client’s.' },
-  { q: 'How do payments work?', a: 'Half before I start and half when it’s delivered. The price only changes if you ask for something new, and we agree on that first.' },
+  { q: 'How do payments work?', a: 'Half before I start and half once you’ve tried it and it does what we agreed. The price only changes if you ask for something new, and we agree on that first.' },
   { q: 'Who owns the code?', a: 'You do, once the project is paid for.' },
   { q: 'What if AI isn’t the answer?', a: 'I’ll say so before you pay anything. Sometimes a simple rule or a spreadsheet does the job better.' },
 ]
-
-export const RAVEL = {
-  github: 'https://github.com/shreychechani/Ravel',
-  benchmark: 'https://github.com/shreychechani/Ravel/blob/main/docs/BENCHMARK.md',
-}
 
 export const FEATURED = [
   {
@@ -212,3 +236,6 @@ export const CERTIFICATES = [
   { title: 'Python Programming', issuer: 'Coursera, 2023', href: 'https://coursera.org/share/38020fc3aa83863bcc4642aff94359e5' },
   { title: 'Introduction to C++', issuer: 'Coding Ninjas, 2023', href: 'https://certificate.codingninjas.com/view/6d8d8f7161b76da7' },
 ]
+
+// Change this when you update the site
+export const UPDATED = 'December 2026'

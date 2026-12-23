@@ -15,8 +15,6 @@ export default function Header() {
 
   const swap = () => {
     document.documentElement.dataset.theme = next
-    document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', next === 'dark' ? '#1c1f24' : '#f1f4f8')
     try { localStorage.setItem('portfolio-theme', next) } catch { /* private mode */ }
     setTheme(next)
   }
@@ -37,7 +35,7 @@ export default function Header() {
   }
 
   return (
-    <header className="header wrap" id="top">
+    <header className="header wrap band" id="top">
       <a className="header-name" href="#top">Shrey Chechani</a>
       <nav className="header-nav" aria-label="Sections">
         {NAV.map(([label, href]) => <a key={href} href={href}>{label}</a>)}

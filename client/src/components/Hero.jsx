@@ -17,7 +17,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="hero wrap" aria-labelledby="hero-title">
+    <section className="hero wrap band" aria-labelledby="hero-title">
       <div className="hero-text">
         <Headline id="hero-title" />
         <p>{INTRO}</p>
@@ -25,6 +25,9 @@ export default function Hero() {
           <a className="btn btn-solid" href="#contact">Start a project</a>
           <a className="btn" href="#services">See what I do</a>
         </div>
+        <p className="hero-trust">
+          I interned at EY and Veloce AI. You can <a href="#proof">check my work</a> before you write to me.
+        </p>
         <p className="links">
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
