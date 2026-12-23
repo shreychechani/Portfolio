@@ -2,9 +2,9 @@ import { useState } from 'react'
 
 const NAV = [
   ['About', '#about'],
+  ['Services', '#services'],
   ['Projects', '#projects'],
   ['Experience', '#experience'],
-  ['Skills', '#skills'],
   ['Contact', '#contact'],
 ]
 
@@ -13,12 +13,27 @@ export default function Header() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme)
   const next = theme === 'dark' ? 'light' : 'dark'
 
-  const toggle = () => {
+  const swap = () => {
     document.documentElement.dataset.theme = next
     document.querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', next === 'dark' ? '#1c1f24' : '#f1f4f8')
     try { localStorage.setItem('portfolio-theme', next) } catch { /* private mode */ }
     setTheme(next)
+  }
+
+  // Where the browser can, the new theme opens as a circle from the button
+  const toggle = (e) => {
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return swap()
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = box.left + box.width / 2
+    const y = box.top + box.height / 2
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    document.startViewTransition(swap).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+      )
+    }).catch(() => { /* skipped, for example when the tab is hidden */ })
   }
 
   return (

@@ -42,7 +42,7 @@ export default function Work() {
       <div className="wrap">
         <h2 id="projects-title">Projects</h2>
 
-        <article className="ravel">
+        <article id="ravel" className="ravel">
           <div className="ravel-top">
             <div className="feature-text">
               <h3>Ravel</h3>
@@ -52,6 +52,7 @@ export default function Work() {
                 Python codebase connects, then asks whether outside input can get to each finding. It runs
                 entirely on your machine. My college major project, built with Abhas Sachan and Ayush Sharma.
               </p>
+              <p className="for-you"><strong>In your business:</strong> fewer false alarms, so people fix what matters first.</p>
               <p className="tech">Python, tree-sitter, NetworkX, FastAPI, Next.js</p>
               <Links
                 title="Ravel"
@@ -83,11 +84,12 @@ export default function Work() {
         {FEATURED.map((p) => {
           const Scene = SCENES[p.id]
           return (
-            <article key={p.id} className="feature">
+            <article key={p.id} id={p.id} className="feature">
               <div className="feature-text">
                 <h3>{p.title}</h3>
                 <p className="lead">{p.lead}</p>
                 <p>{p.body}</p>
+                {p.forYou && <p className="for-you"><strong>In your business:</strong> {p.forYou}</p>}
                 {p.status && <p className="status">{p.status}</p>}
                 <p className="tech">{p.tech}</p>
                 <Links links={p.links} title={p.title} />
@@ -102,7 +104,7 @@ export default function Work() {
           {MORE.map((p) => {
             const Scene = SCENES[p.id]
             return (
-              <article key={p.id}>
+              <article key={p.id} id={p.id}>
                 <Scene />
                 <h4>{p.title}</h4>
                 <p>{p.text}</p>

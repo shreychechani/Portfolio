@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import photo from '../assets/shrey.webp'
-import { LINKS } from '../data'
+import { INTRO, LINKS } from '../data'
+import Headline from './Headline'
 
 export default function Hero() {
   const frame = useRef(null)
@@ -18,16 +19,17 @@ export default function Hero() {
   return (
     <section className="hero wrap" aria-labelledby="hero-title">
       <div className="hero-text">
-        <h1 id="hero-title">I build AI that has to prove it works.</h1>
-        <p>LLM evaluation, code security and AI agents, each with a number you can check.</p>
+        <Headline id="hero-title" />
+        <p>{INTRO}</p>
         <div className="actions">
-          <a className="btn btn-solid" href={`mailto:${LINKS.email}`}>Email me</a>
-          <a className="btn" href={LINKS.resume} download>Download résumé</a>
+          <a className="btn btn-solid" href="#contact">Start a project</a>
+          <a className="btn" href="#services">See what I do</a>
         </div>
         <p className="links">
           <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
           <a href={LINKS.x} target="_blank" rel="noreferrer">X</a>
+          <a href={LINKS.resume} download>Résumé</a>
         </p>
       </div>
 
@@ -46,13 +48,12 @@ export default function Hero() {
           </div>
         </div>
         <p className="lead">
-          I got into computer science by wondering how software works underneath. These days I mostly
-          wonder how you can tell whether it works at all.
+          I like finding out what slows someone down at work, then building the thing that fixes it.
         </p>
         <p>
-          So I like projects with a number at the end: a benchmark, a baseline, a test that can fail.
-          I’ve built evaluation pipelines for tax law, moved LLM pipelines onto cheaper models, and I’m
-          writing small language models from scratch to understand them properly.
+          So far that has meant AI for tax law questions at EY, a platform at Veloce AI that moves work
+          onto cheaper models, and tools that sort job posts and security warnings. I test what I build,
+          so you can see how well it works before you rely on it.
         </p>
       </div>
     </section>

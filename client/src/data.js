@@ -8,6 +8,62 @@ export const LINKS = {
   resume: '/Shrey_Chechani_CV.pdf',
 }
 
+// The big headline, one entry per line
+export const HEADLINE = ['I make AI', 'useful.']
+export const INTRO =
+  'I build AI agents, cut what AI costs to run, and make websites for small teams. You get a fixed price before I start.'
+
+// `demo` picks the animation in components/Services.jsx
+export const SERVICES = [
+  {
+    id: 'audit',
+    demo: 'cost',
+    problem: 'My AI costs too much.',
+    name: 'AI cost and quality check',
+    price: 'From $250',
+    time: 'About a week',
+    text: 'I run your real prompts on cheaper models and measure the answers side by side. You get a report showing which steps can switch, what that saves, and where quality would drop.',
+    proof: 'I built Reprompt for this at Veloce AI, and tested cheaper models on tax law questions at EY.',
+    link: { label: 'See my experience', href: '#experience' },
+  },
+  {
+    id: 'agent',
+    demo: 'agent',
+    problem: 'We do the same task all day.',
+    name: 'AI agents and document search',
+    price: 'From $600',
+    time: 'Two to three weeks',
+    text: 'An agent that reads your messages, forms or files and does the routine part. It asks a person before anything important goes out. You also get tests and a written handover.',
+    proof: 'Opportunity Scout reads about 3,400 job posts this way and never sends anything by itself.',
+    link: { label: 'See Opportunity Scout', href: '#scout' },
+  },
+  {
+    id: 'website',
+    demo: 'site',
+    problem: 'My website lets me down.',
+    name: 'Business website',
+    price: 'From ₹15,000',
+    time: 'One to two weeks',
+    text: 'Around five pages that load fast, read well on a phone and make it easy to contact you. I put it live on your own domain and show you how to update it.',
+    proof: 'I’ve built React interfaces for Reprompt, MeetCut and a land registry.',
+    link: { label: 'See MeetCut', href: '#meetcut' },
+  },
+]
+
+export const PROCESS = [
+  { title: 'Tell me the problem', text: 'A few lines are enough. I reply within a day with questions, or tell you if I’m not the right person.' },
+  { title: 'Agree the price', text: 'You get one page: what I’ll deliver, what it costs and when it’s done.' },
+  { title: 'Watch it take shape', text: 'I send a short update twice a week, with something you can try.' },
+  { title: 'Take it over', text: 'You get the code, the tests and written notes, so your team can run it without me.' },
+]
+
+export const FAQ = [
+  { q: 'How much time do you have?', a: 'About eight hours a week, alongside my final year of college. I take one project at a time, so yours isn’t competing with another client’s.' },
+  { q: 'How do payments work?', a: 'Half before I start and half when it’s delivered. The price only changes if you ask for something new, and we agree on that first.' },
+  { q: 'Who owns the code?', a: 'You do, once the project is paid for.' },
+  { q: 'What if AI isn’t the answer?', a: 'I’ll say so before you pay anything. Sometimes a simple rule or a spreadsheet does the job better.' },
+]
+
 export const RAVEL = {
   github: 'https://github.com/shreychechani/Ravel',
   benchmark: 'https://github.com/shreychechani/Ravel/blob/main/docs/BENCHMARK.md',
@@ -15,32 +71,25 @@ export const RAVEL = {
 
 export const FEATURED = [
   {
+    id: 'scout',
+    title: 'Opportunity Scout',
+    lead: 'Reads thousands of job posts every morning and hands back the three to five worth writing to.',
+    body: 'Plain rules drop most roles before any model runs. The rest get a fit score, a named person to contact, and a short draft that may only claim what is in your profile. A second model checks each draft. Scout never sends anything; you do.',
+    forYou: 'sorting enquiries, applications or tenders before anyone has to read them.',
+    tech: 'Python, Pydantic, SQLite, Groq',
+    links: [{ label: 'Code on GitHub', href: 'https://github.com/shreychechani/Opportunity-Scout' }],
+  },
+  {
     id: 'security-room',
     title: 'Ravel Security Room',
     lead: 'AI agents triage security findings in a team chat, and nothing merges until a human says yes.',
     body: 'Agents dismiss the findings no request can reach, using Ravel’s call graph as proof. They fix the real one on a branch, scan again to show it is gone, then wait for approval. Built in four days for the Flip the Switch hackathon, with 136 tests.',
+    forYou: 'agents that do the work, with a person approving the risky step.',
     tech: 'Python, Switch, Claude Code',
     links: [
       { label: 'Watch the demo', href: 'https://www.youtube.com/watch?v=6GzCkDI_PWw' },
       { label: 'Code on GitHub', href: 'https://github.com/shreychechani/ravel-security-room' },
     ],
-  },
-  {
-    id: 'scout',
-    title: 'Opportunity Scout',
-    lead: 'Reads thousands of job posts every morning and hands back the three to five worth writing to.',
-    body: 'Plain rules drop most roles before any model runs. The rest get a fit score, a named person to contact, and a short draft that may only claim what is in your profile. A second model checks each draft. Scout never sends anything; you do.',
-    tech: 'Python, Pydantic, SQLite, Groq',
-    links: [{ label: 'Code on GitHub', href: 'https://github.com/shreychechani/Opportunity-Scout' }],
-  },
-  {
-    id: 'gpt2',
-    title: 'GPT-2 with sparse attention',
-    lead: 'A 29.9M-parameter language model in plain PyTorch, built to test one change at a time.',
-    body: 'Starts from a dense baseline, then adds sliding-window attention, a mixture of four experts, and DeepSeek-style learned sparsity. Data, seed and settings stay fixed, so any difference comes from the change itself. Sized to train on a free Kaggle T4.',
-    status: 'In progress: the model and training loop are tested, and the comparison runs come next.',
-    tech: 'Python, PyTorch',
-    links: [{ label: 'Code on GitHub', href: 'https://github.com/shreychechani/GPT2-SparseAttn-MOE' }],
   },
   {
     id: 'delta',
@@ -50,6 +99,15 @@ export const FEATURED = [
     status: 'In progress: just started, and being built in public.',
     tech: 'Python, MCP',
     links: [{ label: 'Follow it on GitHub', href: 'https://github.com/shreychechani/Delta-Radar' }],
+  },
+  {
+    id: 'gpt2',
+    title: 'GPT-2 with sparse attention',
+    lead: 'A 29.9M-parameter language model in plain PyTorch, built to test one change at a time.',
+    body: 'Starts from a dense baseline, then adds sliding-window attention, a mixture of four experts, and DeepSeek-style learned sparsity. Data, seed and settings stay fixed, so any difference comes from the change itself. Sized to train on a free Kaggle T4.',
+    status: 'In progress: the model and training loop are tested, and the comparison runs come next.',
+    tech: 'Python, PyTorch',
+    links: [{ label: 'Code on GitHub', href: 'https://github.com/shreychechani/GPT2-SparseAttn-MOE' }],
   },
 ]
 

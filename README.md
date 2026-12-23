@@ -6,13 +6,16 @@ A personal portfolio website built with React and Vite.
 
 ## Project Description
 
-My portfolio site. Every project has its own animation that acts out what it does, step by step. [Ravel](https://github.com/shreychechani/Ravel), my main project, also has a rotating 3D graph of 60 security warnings where only the 7 reachable from a public route light up.
+My portfolio site, written for freelance clients first and recruiters second. Visitors pick the problem that sounds like theirs and see a small working demo of how I'd solve it. Every project has its own animation that acts out what it does, step by step. [Ravel](https://github.com/shreychechani/Ravel), my main project, also has a rotating 3D graph of 60 security warnings where only the 7 reachable from a public route light up.
 
 ---
 
 ## Features
 
 - React + Vite, with no UI or animation libraries
+- Three services, each with its own demo (one is a savings calculator)
+- Contact form that writes the email for you, with no backend
+- Headline letters that swell near the cursor, using a variable font
 - Nine project animations drawn with React and SVG, with clickable steps and pause
 - Interactive 3D call graph for Ravel (plain canvas, drag to rotate)
 - Light and dark themes, saved in localStorage
@@ -41,12 +44,15 @@ Portfolio/
         ├── App.jsx
         ├── assets/                # portrait
         ├── components/            # page sections
-        │   ├── Hero.jsx           # headline + About me
+        │   ├── Hero.jsx           # headline (Headline.jsx) + About me
+        │   ├── Services.jsx       # problems I solve, with prices
+        │   ├── Process.jsx, Faq.jsx, Contact.jsx
         │   ├── Work.jsx           # projects
         │   ├── ReachGraph.jsx     # 3D graph (graphLayout.js, drawGraph.js)
         │   └── ...
         └── scenes/                # one animation per project
             ├── Stage.jsx          # player: steps, pause, plays on screen
+            ├── CostDemo.jsx, services.jsx  # the three service demos
             ├── Ravel.jsx, SecurityRoom.jsx, Scout.jsx, Attention.jsx, Delta.jsx
             ├── earlier.jsx        # the four earlier projects
             └── roads.js           # street map and Dijkstra search
@@ -86,7 +92,8 @@ npm run lint      # ESLint
 | What | Where |
 |---|---|
 | Projects, experience, skills, education, links | `client/src/data.js` |
-| Headline and About text | `client/src/components/Hero.jsx` |
+| Headline, services, prices, steps, questions | `client/src/data.js` |
+| About text | `client/src/components/Hero.jsx` |
 | Colours (light and dark) | top of `client/src/index.css` |
 | Resume | Replace `client/public/Shrey_Chechani_CV.pdf` |
 
