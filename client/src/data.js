@@ -50,7 +50,7 @@ export const SERVICES = [
     price: 'From $200',
     time: 'One AI feature, in about a week',
     text: 'I run your real prompts on cheaper models and measure the answers side by side. You get a report showing which steps can switch, what that saves, and where quality would drop.',
-    proof: 'I built Reprompt for this at Veloce AI, and tested cheaper models on tax law questions at EY.',
+    proof: 'I can’t promise a saving before I test. If no cheaper model is good enough, the report says so and you stay where you are.',
     link: { label: 'See an example report', href: '/example-cost-check.html' },
   },
   {
