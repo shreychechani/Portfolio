@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import on from '../assets/real/lamp-on.webp'
+import off from '../assets/real/lamp-off.webp'
+import bead from '../assets/real/bead.webp'
 
 // The light and dark switch: a hanging lamp with a cord you can tap or pull.
 // Lamp on is the light theme. The beam and stars it controls are in Hero.jsx.
@@ -8,8 +11,8 @@ const POINTS = 7
 const STEP = 1 / 120
 
 // Sizes in px: how far the lamp hangs, the shade's scale and the cord's length
-const ROOMY = { drop: 50, scale: 1, cord: 58, knob: 9 }
-const SMALL = { drop: 8, scale: 0.56, cord: 20, knob: 6.5 }
+const ROOMY = { drop: 8, scale: 1, cord: 40, knob: 9 }
+const SMALL = { drop: -26, scale: 0.52, cord: 14, knob: 6.5 }
 
 function makeLamp({ svg, swing, cord, knob }) {
   const beam = document.getElementById('lamp-beam')
@@ -20,8 +23,8 @@ function makeLamp({ svg, swing, cord, knob }) {
 
   // Where the cord is tied, which moves as the lamp swings
   const tie = () => {
-    const x = 20 * size.scale
-    const y = size.drop + dip + 37 * size.scale
+    const x = 32 * size.scale
+    const y = size.drop + dip + 98 * size.scale
     return { x: x * Math.cos(angle) - y * Math.sin(angle), y: x * Math.sin(angle) + y * Math.cos(angle) }
   }
 
@@ -32,9 +35,7 @@ function makeLamp({ svg, swing, cord, knob }) {
     let d = `M${p[0].x} ${p[0].y}`
     for (let i = 1; i < POINTS - 1; i++) d += `Q${p[i].x} ${p[i].y} ${(p[i].x + p[i + 1].x) / 2} ${(p[i].y + p[i + 1].y) / 2}`
     cord.setAttribute('d', `${d}L${p[POINTS - 1].x} ${p[POINTS - 1].y}`)
-    knob.setAttribute('cx', p[POINTS - 1].x)
-    knob.setAttribute('cy', p[POINTS - 1].y)
-    knob.setAttribute('r', size.knob)
+    knob.setAttribute('transform', `translate(${p[POINTS - 1].x} ${p[POINTS - 1].y}) scale(${size.knob})`)
     if (beam) beam.style.transform = `rotate(${deg}deg)`
   }
 
@@ -101,8 +102,8 @@ function makeLamp({ svg, swing, cord, knob }) {
     draw()
     const box = svg.getBoundingClientRect()
     beam?.parentElement.style.setProperty('--lamp-x', `${box.left + scrollX}px`)
-    beam?.parentElement.style.setProperty('--lamp-y', `${size.drop + 34 * size.scale}px`)
-    beam?.parentElement.style.setProperty('--lamp-w', `${30 * size.scale}px`)
+    beam?.parentElement.style.setProperty('--lamp-y', `${size.drop + 112 * size.scale}px`)
+    beam?.parentElement.style.setProperty('--lamp-w', `${36 * size.scale}px`)
   }
 
   let y = scrollY
@@ -241,13 +242,13 @@ export default function Lamp() {
       >
         <svg ref={svg} width="1" height="1" aria-hidden="true">
           <g ref={swing}>
-            <path className="lamp-wire" d="M0 -260V6" />
-            <circle ref={bulb} className="lamp-bulb" cx="0" cy="36" r="11" />
-            <path className="lamp-shade" d="M-9 4H9V12C22 14 34 24 38 38H-38C-34 24 -22 14 -9 12Z" />
-            <path className="lamp-shine" d="M-26 30C-22 23 -16 18 -9 16" />
+            <path className="lamp-wire" d="M0 -360V-98" />
+            <image href={off} x="-67" y="-98" width="134" height="215" />
+            <image className="lamp-on" href={on} x="-67" y="-98" width="134" height="215" />
+            <circle ref={bulb} cx="0" cy="104" r="8" fill="none" />
           </g>
           <path ref={cord} className="lamp-cord" />
-          <circle ref={knob} className="lamp-knob" />
+          <g ref={knob}><image href={bead} x="-1" y="-1" width="2" height="2" /></g>
         </svg>
       </button>
     </div>

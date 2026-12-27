@@ -1,5 +1,5 @@
 // A small street map and a real Dijkstra search over it
-import { seeded } from './useSim'
+import { seeded } from './seeded'
 
 const COLS = 8
 const ROWS = 5

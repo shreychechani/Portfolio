@@ -16,7 +16,7 @@ My portfolio site, written for freelance clients first and recruiters second. Vi
 - Four services with demos, a savings calculator and two example reports (`public/example-*.html`)
 - Contact by email, with the chosen service as the subject
 - Headline letters that swell near the cursor, using a variable font
-- Nine project animations drawn with React and SVG, with clickable steps and pause
+- Seven projects shown as real objects you can touch: a building at night, a desk, rubber stamps, a bookshelf, a notebook, a paper map and a cassette
 - Interactive 3D call graph for Ravel (plain canvas, drag to rotate)
 - Light and dark themes, saved in localStorage
 - All content in one file, `client/src/data.js`
@@ -51,8 +51,8 @@ Portfolio/
         │   └── ...
         ├── toys/                  # one small working toy per project
         │   ├── useSim.js          # runs a canvas simulation only while it is on screen
-        │   ├── Warnings.jsx, Sieve.jsx, Gate.jsx, Radar.jsx, Attention.jsx
-        │   └── Route.jsx (roads.js), Deed.jsx, Meeting.jsx, Caption.jsx
+        │   ├── Windows.jsx, Desk.jsx, Stamp.jsx, Shelf.jsx, Notebook.jsx
+        │   └── CityMap.jsx (roads.js), Tape.jsx
         └── scenes/                # the service demos
 ```
 

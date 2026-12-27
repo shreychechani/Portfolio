@@ -110,14 +110,8 @@ a:hover { color: var(--thread); }
 .lamp button:active { cursor: grabbing; }
 .lamp svg { position: absolute; left: 50%; top: 0; overflow: visible; pointer-events: none; }
 .lamp-wire, .lamp-cord { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; }
-.lamp-shade { fill: #ff6a2b; }
-.lamp-shine { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
-.lamp-bulb { fill: #ffe2ad; }
-.lamp-knob { fill: #ffffff; }
-[data-theme='dark'] .lamp-shade { fill: #b9481a; }
-[data-theme='dark'] .lamp-shine { opacity: 0.2; }
-[data-theme='dark'] .lamp-bulb { fill: #51648a; }
-[data-theme='dark'] .lamp-knob { fill: #ffc46b; }
+.lamp-wire { stroke: #55585c; }
+[data-theme='dark'] .lamp-on { opacity: 0; }
 
 /* What the lamp lights: a beam when it is on, stars when it is off */
 .sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -320,7 +314,7 @@ a:hover { color: var(--thread); }
 
 /* Lights on: the bulb flickers before it settles. Lights off: stars come out, and one falls */
 @media (prefers-reduced-motion: no-preference) {
-  [data-theme='light'] .beam, [data-theme='light'] .lamp-bulb { animation: flicker 0.7s linear; }
+  [data-theme='light'] .beam, [data-theme='light'] .lamp-on { animation: flicker 0.7s linear; }
   [data-theme='dark'] .sky i { animation: star-out 0.5s calc(0.35s + var(--i) * 0.045s) backwards, twinkle 4s calc(2.5s + var(--i) * 0.37s) ease-in-out infinite alternate; }
   [data-theme='dark'] .sky b { animation: falling-star 0.9s 1.9s ease-in; }
 }

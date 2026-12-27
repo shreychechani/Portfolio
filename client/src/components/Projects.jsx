@@ -1,19 +1,14 @@
 import { MORE, PROJECTS } from '../data'
-import Attention from '../toys/Attention'
-import Caption from '../toys/Caption'
-import Deed from '../toys/Deed'
-import Gate from '../toys/Gate'
-import Meeting from '../toys/Meeting'
-import Radar from '../toys/Radar'
-import Route from '../toys/Route'
-import Sieve from '../toys/Sieve'
-import Warnings from '../toys/Warnings'
+import CityMap from '../toys/CityMap'
+import Desk from '../toys/Desk'
+import Notebook from '../toys/Notebook'
+import Shelf from '../toys/Shelf'
+import Stamp from '../toys/Stamp'
+import Tape from '../toys/Tape'
+import Windows from '../toys/Windows'
 import '../toys/toys.css'
 
-const TOYS = {
-  ravel: Warnings, scout: Sieve, 'security-room': Gate, delta: Radar, gpt2: Attention,
-  meetcut: Meeting, land: Deed, route: Route, caption: Caption,
-}
+const TOYS = { ravel: Windows, scout: Desk, 'security-room': Stamp, delta: Shelf, gpt2: Notebook, route: CityMap, meetcut: Tape }
 
 function Links({ links, title }) {
   return (
@@ -35,11 +30,10 @@ function Room({ project: p, hiring }) {
           <p className="lead">{p.lead}</p>
           <p>{p.body}</p>
           {!hiring && p.forYou && <p className="for-you"><strong>In your business:</strong> {p.forYou}</p>}
-          {p.status && <p className="for-you"><strong>{p.status}</strong></p>}
           <Links links={p.links} title={p.title} />
         </div>
         <dl className="facts">
-          {p.facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+          {(hiring ? [...p.facts, ['Built with', p.tools]] : p.facts).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
         </dl>
         {p.id !== 'ravel' && <Toy />}
       </div>
@@ -60,17 +54,17 @@ export default function Projects({ only, hiring }) {
     <section id="projects" className="projects" aria-labelledby="projects-title">
       <div className="wrap projects-top">
         <h2 id="projects-title">Projects you can play with</h2>
-        <p className="lead">Each one has a small working toy of its main idea. Tap, drag and try to break them.</p>
+        <p className="lead">Each one works like something you already know. Go on, touch things.</p>
       </div>
 
       {list.map((p) => <Room key={p.id} project={p} hiring={hiring} />)}
 
       {only ? (
-        <p className="wrap projects-more"><a className="btn" href="/#delta">See the other six projects</a></p>
+        <p className="wrap projects-more"><a className="btn" href="/#delta">See the other four projects</a></p>
       ) : (
         <div className="bench">
           <div className="wrap">
-            <h3>Earlier projects</h3>
+            <h3>Two more</h3>
             <div className="bench-grid">
               {MORE.map((p) => {
                 const Toy = TOYS[p.id]
@@ -80,7 +74,6 @@ export default function Projects({ only, hiring }) {
                     <div className="bit-text">
                       <h4>{p.title}</h4>
                       <p>{p.text}</p>
-                      <p className="tech">{p.tech}</p>
                       <Links links={p.links} title={p.title} />
                     </div>
                   </article>
