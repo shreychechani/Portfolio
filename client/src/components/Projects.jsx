@@ -1,14 +1,14 @@
 import { MORE, PROJECTS } from '../data'
 import CityMap from '../toys/CityMap'
+import CodeMap from '../toys/CodeMap'
+import Departures from '../toys/Departures'
 import Desk from '../toys/Desk'
-import Notebook from '../toys/Notebook'
-import Shelf from '../toys/Shelf'
 import Stamp from '../toys/Stamp'
 import Tape from '../toys/Tape'
-import Windows from '../toys/Windows'
+import Tokens from '../toys/Tokens'
 import '../toys/toys.css'
 
-const TOYS = { ravel: Windows, scout: Desk, 'security-room': Stamp, delta: Shelf, gpt2: Notebook, route: CityMap, meetcut: Tape }
+const TOYS = { ravel: CodeMap, scout: Desk, 'security-room': Stamp, delta: Departures, gpt2: Tokens, route: CityMap, meetcut: Tape }
 
 function Links({ links, title }) {
   return (
@@ -54,7 +54,7 @@ export default function Projects({ only, hiring }) {
     <section id="projects" className="projects" aria-labelledby="projects-title">
       <div className="wrap projects-top">
         <h2 id="projects-title">Projects you can play with</h2>
-        <p className="lead">Each one works like something you already know. Go on, touch things.</p>
+        <p className="lead">They’re all running right now. Watch for a moment, then try them yourself.</p>
       </div>
 
       {list.map((p) => <Room key={p.id} project={p} hiring={hiring} />)}

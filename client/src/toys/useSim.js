@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
-
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+import { calm, isPaused, onPause } from './loop'
 
 export { seeded } from './seeded'
 
@@ -24,13 +23,15 @@ export function useSim(ref, make) {
       let busy = true
       while (spare >= STEP) { busy = sim.step(STEP); spare -= STEP }
       paint()
-      frame = busy && seen ? requestAnimationFrame(tick) : 0
+      frame = busy && seen && !isPaused() ? requestAnimationFrame(tick) : 0
     }
     const wake = () => {
       if (!w) return
       if (calm()) {
         // No movement: work out where everything ends up, then show that
         for (let i = 0; i < 2400 && sim.step(STEP); i++);
+        paint()
+      } else if (isPaused()) {
         paint()
       } else if (!frame && seen) {
         last = performance.now()
@@ -54,10 +55,11 @@ export function useSim(ref, make) {
       if (!seen) return
       if (!started) { started = true; sim.start?.() }
       wake()
-    }, { threshold: 0.25 })
+    }, { threshold: 0.15 })
     view.observe(canvas)
+    const unpause = onPause(wake)
     api.current = { sim, wake }
-    return () => { cancelAnimationFrame(frame); sizes.disconnect(); view.disconnect() }
+    return () => { unpause(); cancelAnimationFrame(frame); sizes.disconnect(); view.disconnect() }
   }, [ref, make])
 
   return api

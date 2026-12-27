@@ -1,4 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
+import { calm } from './loop'
+import Pause from './Pause'
 import { seeded, useSim } from './useSim'
 import back from '../assets/real/desk-back.webp'
 import front from '../assets/real/desk-front.webp'
@@ -20,7 +22,7 @@ const BIN = { x: 860, y: 985, rim: 700 }
 function makeDesk(tell) {
   const rand = seeded(23)
   const ads = [job0, job1, job2, job3].map(picture), balled = picture(ball)
-  let scale = 1, sheets = [], clock = 0, kept = 0, binned = 0, on = [true, true, true], told = ''
+  let scale = 1, sheets = [], clock = 0, kept = 0, binned = 0, on = [true, true, true], told = '', rest = 0, round = 0, mine = 0
 
   const pour = () => {
     // Three sheets pass every rule. The rest break one of them.
@@ -29,7 +31,7 @@ function makeDesk(tell) {
       fate: pass.has(i) ? 3 : i % 3, wait: i * 0.085, state: 'wait', ad: ads[Math.floor(rand() * 4)],
       x: 0, y: 0, vx: 0, vy: 0, turn: 0, spin: 0, sway: rand() * 6, flat: 0,
     }))
-    clock = 0; kept = 0; binned = 0; told = ''
+    clock = 0; kept = 0; binned = 0; told = ''; rest = 0
   }
   // Paper balls fill the basket in layers, then heap up
   const slot = (n) => {
@@ -77,12 +79,23 @@ function makeDesk(tell) {
         }
       }
       const now = `${kept}|${busy}`
-      if (now !== told) { told = now; tell(kept, !busy) }
-      return busy
+      if (now !== told) { told = now; tell(kept, !busy, on) }
+      if (busy || calm()) return busy
+      // A short rest, then a new morning. Every second one shows what happens without a rule.
+      rest += dt
+      if (rest > 4) {
+        round++
+        if (mine) mine--
+        else on = on.every(Boolean) ? on.map((_, k) => k !== round % 3) : [true, true, true]
+        pour()
+      }
+      return true
     },
     draw(ctx) {
       ctx.save()
       ctx.scale(scale, scale)
+      ctx.globalAlpha = 1 - Math.max(0, Math.min(1, (rest - 3.4) / 0.6))
+      const shade = ctx.globalAlpha
       // Lowest things first, and anything still in the air on top
       const depth = (s) => (s.state === 'done' || s.state === 'land' ? 2000 - s.to.y : 9000)
       const order = [...sheets].sort((a, b) => depth(a) - depth(b))
@@ -94,7 +107,7 @@ function makeDesk(tell) {
         if (crumpled) {
           const k = s.state === 'done' ? 1 : Math.min(1, s.t * 5)
           ctx.rotate(s.turn)
-          if (k < 1) { ctx.globalAlpha = 1 - k; ctx.drawImage(s.ad, -75 * (1 - k * 0.6), -90 * (1 - k * 0.6), 150 * (1 - k * 0.6), 180 * (1 - k * 0.6)); ctx.globalAlpha = k }
+          if (k < 1) { ctx.globalAlpha = (1 - k) * shade; ctx.drawImage(s.ad, -75 * (1 - k * 0.6), -90 * (1 - k * 0.6), 150 * (1 - k * 0.6), 180 * (1 - k * 0.6)); ctx.globalAlpha = k * shade }
           ctx.drawImage(balled, -40, -40, 80, 80)
         } else {
           // In the tray a sheet lies down, so we see it from its edge
@@ -106,7 +119,7 @@ function makeDesk(tell) {
       }
       ctx.restore()
     },
-    rules(next) { on = next; pour() },
+    rules(next) { on = next; mine = 2; pour() },
   }
 }
 
@@ -114,12 +127,13 @@ export default function Desk() {
   const canvas = useRef(null)
   const [on, setOn] = useState([true, true, true])
   const [tray, setTray] = useState({ kept: 0, still: false })
-  const make = useCallback(() => makeDesk((kept, still) => setTray({ kept, still })), [])
+  const make = useCallback(() => makeDesk((kept, still, rules) => { setTray({ kept, still }); setOn(rules) }), [])
   const toy = useSim(canvas, make)
 
   const pour = (next) => { setOn(next); toy.current.sim.rules(next); toy.current.wake() }
   const jobs = `about ${(tray.kept * 50).toLocaleString('en-IN')}`
-  const said = !tray.still ? '3,400 job ads land on the desk this morning…'
+  const off = RULES.find((_, k) => !on[k])
+  const said = !tray.still ? (off ? `The same 3,400 job ads, without the “${off}” rule…` : '3,400 job ads land on the desk this morning…')
     : on.every(Boolean) ? `The wrong ones are in the bin. Only ${jobs} are left to read. Take a note off the wall and see what happens.`
       : `Now ${jobs} ads are waiting in the tray. Good luck reading those.`
 
@@ -134,8 +148,11 @@ export default function Desk() {
         </div>
       </div>
       <figcaption>
-        <p className="toy-said" aria-live="polite">{said}</p>
-        <button className="btn" type="button" onClick={() => pour([true, true, true])}>Start again</button>
+        <p className="toy-said">{said}</p>
+        <div className="actions">
+          <button className="btn" type="button" onClick={() => pour([true, true, true])}>Use all three rules</button>
+          <Pause />
+        </div>
         <p className="toy-note">Each sheet stands for 50 ads. How many each rule throws out is made up.</p>
       </figcaption>
     </figure>

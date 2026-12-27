@@ -120,13 +120,13 @@ export const PROJECTS = [
   {
     id: 'ravel',
     title: 'Ravel',
-    lead: 'Finds the security problems that can really hurt you.',
-    body: 'Think of your app as a building. Security tools report 60 open windows, and most are too high for anyone to reach. Ravel finds the few a burglar could really climb through, so you fix those first.',
+    lead: 'Finds the security problems a stranger can really reach.',
+    body: 'Security scanners flag every suspicious line, and most can never be reached from outside. Ravel builds a call graph, which is a map of which function calls which. Then it starts at every web address the app answers and keeps only the warnings a request can get to.',
     facts: [
       ['Our test', '60 warnings in. 7 kept, and all 7 were real problems'],
       ['Made by', 'A team of three, as our college project'],
     ],
-    note: 'We tested it on two projects and marked the answers ourselves, so it’s an early result.',
+    note: 'This is the real graph from our test on two open-source apps, one of them built to be hacked. We marked the answers ourselves, so it’s an early result.',
     how: [
       ['The hard part', 'Code doesn’t always say which part will run next. When Ravel can’t work it out, it says “unknown” and keeps the warning, because hiding a real problem is worse than showing an extra one.'],
       ['What didn’t work', 'We tried letting an AI judge the warnings. A small one called a real problem safe, so that feature ships switched off.'],
@@ -189,8 +189,9 @@ export const PROJECTS = [
     id: 'gpt2',
     title: 'A small GPT-2',
     lead: 'The kind of AI behind ChatGPT, built small and from scratch.',
-    body: 'To write the next word, this AI looks back at every word before it. On a long page that gets slow, so we built a version that looks only at the nearest ones.',
+    body: 'A GPT-2 style model in plain PyTorch. Text is cut into tokens, and each token normally compares itself with every one before it, which gets slow on long text. Ours compares only with nearby blocks, then sends each token to 2 of 4 small expert networks.',
     facts: [
+      ['Size', '33.5 million parameters, 6 blocks, 6 attention heads'],
       ['Where it is now', 'Built and tested, but not fully trained yet'],
       ['Made by', 'A team of two, for a course'],
     ],

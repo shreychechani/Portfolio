@@ -16,8 +16,7 @@ My portfolio site, written for freelance clients first and recruiters second. Vi
 - Four services with demos, a savings calculator and two example reports (`public/example-*.html`)
 - Contact by email, with the chosen service as the subject
 - Headline letters that swell near the cursor, using a variable font
-- Seven projects shown as real objects you can touch: a building at night, a desk, rubber stamps, a bookshelf, a notebook, a paper map and a cassette
-- Interactive 3D call graph for Ravel (plain canvas, drag to rotate)
+- Seven projects that run on their own while they are on screen: Ravel's real call graph, a small GPT-2's attention pattern, a desk, rubber stamps, a station departures board, a street map and a cassette
 - Light and dark themes, saved in localStorage
 - All content in one file, `client/src/data.js`
 - Self-hosted Anek Latin variable font
@@ -50,8 +49,9 @@ Portfolio/
         │   ├── Projects.jsx       # project rooms
         │   └── ...
         ├── toys/                  # one small working toy per project
+        │   ├── loop.js, Pause.jsx # keeps each project running, and one button to pause them all
         │   ├── useSim.js          # runs a canvas simulation only while it is on screen
-        │   ├── Windows.jsx, Desk.jsx, Stamp.jsx, Shelf.jsx, Notebook.jsx
+        │   ├── CodeMap.jsx (ravel-graph.json), Tokens.jsx, Desk.jsx, Stamp.jsx, Departures.jsx
         │   └── CityMap.jsx (roads.js), Tape.jsx
         └── scenes/                # the service demos
 ```
