@@ -44,7 +44,8 @@
 [data-theme='dark'] .room-scout { --room: #2b1611; --ink: #ffeade; --ink-soft: #d9b3a2; --rule: #6b3b2a; --ground: #2b1611; --dot: #e9bfa9; --thread: #ffb693; --thread-text: #2b1611; }
 .sieve { display: grid; gap: 1.25rem; }
 .sieve-box { position: relative; }
-.sieve canvas { height: 31rem; }
+/* --labels is the room the rule names need, left of the lines */
+.sieve canvas { --labels: 172; height: 31rem; }
 .sieve-box button {
   position: absolute; left: 0; width: 158px; min-height: 48px; transform: translateY(-50%);
   display: flex; align-items: center; gap: 0.6rem; padding: 0; border: 0; background: none; color: var(--ink);
@@ -208,6 +209,7 @@
 }
 @media (max-width: 519px) {
   .attention .switch button { padding-inline: 0.4rem; font-size: 1rem; white-space: normal; }
+  .sieve canvas { --labels: 140; }
   .sieve-box button { width: 136px; gap: 0.45rem; font-size: 1rem; }
   .sieve-box button i { width: 34px; height: 22px; border-width: 2.5px; background-size: auto; }
   .sieve-box button[aria-pressed='true'] i { background: radial-gradient(circle at 20px 50%, var(--room) 5px, transparent 5.5px) var(--ink); }

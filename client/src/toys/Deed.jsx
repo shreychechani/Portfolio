@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 // Land registry: the chain keeps a fingerprint of the deed. Change one letter and it no longer matches.
-const DEED = 'Plot 14, Mansarovar, owned by Asha Mehta'
+const DEED = 'Plot 14, Mansarovar, owner number 2207'
 
 const print = async (text) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))
 

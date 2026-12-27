@@ -125,7 +125,7 @@ export const PROJECTS = [
     facts: [
       ['Result', '60 warnings cut to 7, all 7 real'],
       ['Call graph', '98.3% precision on the public PyCG benchmark'],
-      ['Team', 'College major project with Abhas Sachan and Ayush Sharma'],
+      ['Team', 'College major project, team of three'],
       ['Built with', 'Python, tree-sitter, Jedi, NetworkX, FastAPI, Next.js'],
     ],
     note: 'Measured on two repos that we labelled ourselves, so treat it as an early signal. Ravel only filters, so it can’t find a bug the scanners missed.',
@@ -164,7 +164,7 @@ export const PROJECTS = [
     facts: [
       ['Time', 'Four days, for the Flip the Switch hackathon'],
       ['Checked by', '136 tests'],
-      ['Team', 'With Abhas Sachan and Ayush Sharma'],
+      ['Team', 'Team of three'],
       ['Built with', 'Python, Switch, Claude Code'],
     ],
     how: [
@@ -192,7 +192,7 @@ export const PROJECTS = [
     lead: 'A 29.9M-parameter language model in plain PyTorch, sized to train on a free Kaggle GPU.',
     body: 'Normal attention compares every word with every earlier word. The sliding window only looks nearby, which saves most of the work on long text. Pick a word to see the difference.',
     status: 'Unfinished. The model, the sliding window and the training loop are built and tested, but the full comparison hasn’t been run.',
-    facts: [['Team', 'Course project with a classmate'], ['Built with', 'Python, PyTorch']],
+    facts: [['Team', 'Course project, team of two'], ['Built with', 'Python, PyTorch']],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/shreychechani/GPT2-SparseAttn-MOE' }],
   },
 ]

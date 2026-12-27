@@ -3,7 +3,7 @@ import { useState } from 'react'
 // MeetCut: drag through a recording and the notes write themselves
 const NOTES = [
   [22, 'We ship the demo on Friday.', 'Summary', 'Demo ships Friday'],
-  [52, 'Priya will test the upload.', 'To do', 'Priya tests the upload'],
+  [52, 'Someone should test the upload.', 'To do', 'Test the upload'],
   [82, 'Let’s move the review to Monday.', 'Decision', 'Review moves to Monday'],
 ]
 const BARS = Array.from({ length: 60 }, (_, n) => Math.max(10, Math.abs(Math.sin(n * 0.9) * Math.sin(n * 0.23 + 1)) * 100))

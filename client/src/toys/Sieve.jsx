@@ -42,7 +42,7 @@ function makeSieve(tell) {
       const changed = width !== w || height !== h
       w = width; h = height
       r = w < 480 ? 3.6 : 4.6
-      left = w < 480 ? 140 : 172
+      left = parseFloat(css.getPropertyValue('--labels'))
       const get = (n) => css.getPropertyValue(n).trim()
       colour = { ink: get('--ink'), real: get('--real'), dot: get('--dot') }
       if (changed) pour()
