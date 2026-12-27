@@ -38,12 +38,19 @@ function makeMap(tell, bar) {
   const place = (x, y, z) => {
     // A slow swing, so you can see the graph has depth
     const a = turn + Math.sin(clock * 0.32) * 0.22
-    const [u, v] = tall ? [y, x] : [x, y]
-    const X = u * Math.cos(a) - z * Math.sin(a) * 0.9, Z = u * Math.sin(a) + z * Math.cos(a)
+    if (tall) {
+      // On a phone, the part no route reaches moves below the rest
+      const under = x > 0.15
+      const u = under ? y * 0.92 : x + 0.98, v = under ? (x - 0.6) / 0.43 : y
+      const k = 2.9 / (2.9 + z * Math.cos(a) + (under ? u * Math.sin(a) : 0))
+      const side = z * Math.sin(a) * -40
+      return under
+        ? { x: w / 2 + side + u * Math.cos(a) * k * w * 0.46, y: h * 0.855 + v * k * h * 0.115, k }
+        : { x: Math.min(w - 12, 142 + side + u * k * (w - 172) * 1.18), y: h * 0.37 + v * h * 0.32, k }
+    }
+    const X = x * Math.cos(a) - z * Math.sin(a) * 0.9, Z = x * Math.sin(a) + z * Math.cos(a), v = y
     const k = 2.9 / (2.9 + Z)
-    return tall
-      ? { x: w / 2 + X * k * w * 0.44, y: h * 0.54 + v * k * h * 0.42, k }
-      : { x: w * 0.535 + X * k * w * 0.395, y: h * 0.535 + v * k * h * 0.43, k }
+    return { x: w * 0.535 + X * k * w * 0.395, y: h * 0.535 + v * k * h * 0.43, k }
   }
 
   return {
@@ -122,32 +129,28 @@ function makeMap(tell, bar) {
 
       // Names
       ctx.textBaseline = 'middle'
-      const heads = tall ? [] : [['Web routes', -1.02], ['Functions they call', -0.31], ['No route leads here', 0.64]]
+      const heads = tall ? [['Web routes', 84, 14], ['Functions', w - 70, 14], ['No route leads here', w / 2, h * 0.71]] : [['Web routes', -1.02], ['Functions they call', -0.31], ['No route leads here', 0.64]].map(([text, x]) => [text, w * 0.535 + x * w * 0.4 * 0.97, 20])
       ctx.font = `600 15px ${FONT}`; ctx.fillStyle = ink([195, 207, 230], 0.95); ctx.textAlign = 'center'
-      heads.forEach(([text, x]) => ctx.fillText(text, w * 0.535 + x * w * 0.4 * 0.97, 20))
-      if (tall) {
-        if (phase < 3) ctx.fillText('Web routes', w / 2, 14)
-        ctx.fillText('No route leads down here', w / 2, h * 0.585)
-      } else {
-        ctx.textAlign = 'right'
-        for (const [n, name] of Object.entries(routes)) {
-          const p = spots[n], me = path[0] === Number(n)
-          ctx.font = `${me ? 700 : 500} ${me ? 16 : 13}px ${FONT}`
-          ctx.fillStyle = me ? '#ffffff' : ink([170, 188, 220], phase === 3 ? 0.5 : 0.35 + 0.6 * (phase >= 2 ? 1 : 0.4))
-          ctx.fillText(name, p.x - 13, p.y + 1)
-        }
+      heads.forEach(([text, x, y]) => ctx.fillText(text, x, y))
+      ctx.textAlign = 'right'
+      for (const [n, name] of Object.entries(routes)) {
+        const p = spots[n], me = path[0] === Number(n)
+        ctx.font = `${me ? 700 : 500} ${me ? (tall ? 14 : 16) : 13}px ${FONT}`
+        ctx.fillStyle = me ? '#ffffff' : ink([170, 188, 220], phase === 3 ? 0.55 : phase === 2 ? 0.95 : 0.6)
+        ctx.fillText(name, p.x - 12, p.y + 1, tall ? p.x - 16 : 260)
       }
-      const tag = (n, text, side) => {
+      const tag = (n, text) => {
         const p = spots[n]
         ctx.font = `700 ${tall ? 14 : 16}px ${FONT}`
         const wide = ctx.measureText(text).width + 16
-        const x = Math.max(4, Math.min(w - wide - 4, side ? p.x + 16 : p.x - wide / 2)), y = side ? p.y - 13 : Math.max(2, p.y - 40)
+        // Beside the dot, or under it when there's no room
+        const fits = p.x + 16 + wide < w - 4
+        const x = Math.max(4, Math.min(w - wide - 4, p.x + 16)), y = fits ? p.y - 13 : p.y + 16
         ctx.fillStyle = 'rgba(8,14,30,0.88)'; ctx.fillRect(x, y, wide, 26)
         ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.fillText(text, x + 8, y + 14)
       }
       if (shown >= 0) {
-        if (path.length && tall) tag(path[0], routes[path[0]], false)
-        tag(finds[shown][0], nodes[finds[shown][0]][2] ? `${nodes[finds[shown][0]][0]}()` : nodes[finds[shown][0]][0], true)
+        tag(finds[shown][0], nodes[finds[shown][0]][2] ? `${nodes[finds[shown][0]][0]}()` : nodes[finds[shown][0]][0])
       }
     },
     go(next) { phase = next; at = 0; mine = -1; report() },

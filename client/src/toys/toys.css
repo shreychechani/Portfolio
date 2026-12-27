@@ -217,6 +217,7 @@
 @keyframes say { from { opacity: 0; transform: translateY(-14px); } }
 @keyframes drive { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 
+@media (max-width: 699px) { .codemap canvas { height: 43rem; } }
 @media (max-width: 899px) {
   /* On a phone, playing comes before the details */
   .room-grid .facts { order: 1; }

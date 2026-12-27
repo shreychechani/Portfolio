@@ -12,7 +12,7 @@ const STEP = 1 / 120
 
 // Sizes in px: how far the lamp hangs, the shade's scale and the cord's length
 const ROOMY = { drop: 8, scale: 1, cord: 40, knob: 9 }
-const SMALL = { drop: -26, scale: 0.52, cord: 14, knob: 6.5 }
+const PHONE = { drop: 2, scale: 0.86, cord: 32, knob: 9 }
 
 function makeLamp({ svg, swing, cord, knob }) {
   const beam = document.getElementById('lamp-beam')
@@ -92,7 +92,7 @@ function makeLamp({ svg, swing, cord, knob }) {
   }
 
   const place = () => {
-    size = roomy.matches ? ROOMY : SMALL
+    size = roomy.matches ? ROOMY : PHONE
     angle = spin = dip = dipSpeed = 0
     const s = tie()
     points = Array.from({ length: POINTS }, (_, i) => {
@@ -117,7 +117,7 @@ function makeLamp({ svg, swing, cord, knob }) {
   addEventListener('resize', place)
   addEventListener('scroll', onScroll, { passive: true })
   // It drops in from the ceiling, so people notice it can move
-  if (!still()) { dip = roomy.matches ? -110 : -40; spin = 1.1; wake() }
+  if (!still()) { dip = -110; spin = 1.1; wake() }
 
   return {
     knob: () => points[POINTS - 1],
@@ -130,6 +130,38 @@ function makeLamp({ svg, swing, cord, knob }) {
       removeEventListener('scroll', onScroll)
     },
   }
+}
+
+// The same spread of light for browsers without view transitions, such as older iPhones
+function wash(x, y, far, next, swap) {
+  const light = document.body.appendChild(document.createElement('div'))
+  light.className = 'wash'
+  light.style.background = next === 'dark' ? '#0b1730' : '#f5f8fc'
+  light.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 480, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'both' })
+    .finished.then(() => { swap(); return light.animate({ opacity: [1, 0] }, { duration: 320, fill: 'both' }).finished })
+    .finally(() => light.remove())
+}
+
+// Light spreads out from the bulb when it turns on, and shrinks back into it when it turns off
+function spread(bulb, next, swap) {
+  const box = bulb.getBoundingClientRect()
+  const x = box.left + box.width / 2
+  const y = box.top + box.height / 2
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  if (!document.startViewTransition) return wash(x, y, far, next, swap)
+  const root = document.documentElement
+  const small = `circle(0 at ${x}px ${y}px)`
+  const full = `circle(${far}px at ${x}px ${y}px)`
+  const off = next === 'dark'
+  root.dataset.lights = next
+  const turn = document.startViewTransition(swap)
+  turn.ready.then(() => {
+    root.animate(
+      { clipPath: off ? [full, small] : [small, full] },
+      { duration: 750, easing: off ? 'cubic-bezier(0.5, 0, 0.3, 1)' : 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'both', pseudoElement: `::view-transition-${off ? 'old' : 'new'}(root)` },
+    )
+  }).catch(() => { /* skipped, for example when the tab is hidden */ })
+  turn.finished.finally(() => { delete root.dataset.lights })
 }
 
 export default function Lamp() {
@@ -150,29 +182,10 @@ export default function Lamp() {
     document.documentElement.dataset.theme = next
     try { localStorage.setItem('portfolio-theme', next) } catch { /* private mode */ }
     setTheme(next)
+    dispatchEvent(new Event('lamp')) // Headline.jsx answers with a wave through its letters
   }
 
-  // Light spreads out from the bulb when it turns on, and shrinks back into it when it turns off
-  const change = () => {
-    if (!document.startViewTransition || still()) return swap()
-    const root = document.documentElement
-    const box = bulb.current.getBoundingClientRect()
-    const x = box.left + box.width / 2
-    const y = box.top + box.height / 2
-    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-    const small = `circle(0 at ${x}px ${y}px)`
-    const full = `circle(${far}px at ${x}px ${y}px)`
-    const off = next === 'dark'
-    root.dataset.lights = next
-    const turn = document.startViewTransition(swap)
-    turn.ready.then(() => {
-      root.animate(
-        { clipPath: off ? [full, small] : [small, full] },
-        { duration: 750, easing: off ? 'cubic-bezier(0.5, 0, 0.3, 1)' : 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'both', pseudoElement: `::view-transition-${off ? 'old' : 'new'}(root)` },
-      )
-    }).catch(() => { /* skipped, for example when the tab is hidden */ })
-    turn.finished.finally(() => { delete root.dataset.lights })
-  }
+  const change = () => (still() ? swap() : spread(bulb.current, next, swap))
 
   const release = () => {
     lamp.current.hold(null)

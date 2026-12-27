@@ -7,7 +7,6 @@ import Sky from './Sky'
 export default function Hero() {
   const frame = useRef(null)
   const tilt = (e) => {
-    if (e.pointerType !== 'mouse') return
     const box = frame.current.getBoundingClientRect()
     frame.current.style.setProperty('--rx', `${(0.5 - (e.clientY - box.top) / box.height) * 14}deg`)
     frame.current.style.setProperty('--ry', `${((e.clientX - box.left) / box.width - 0.5) * 18}deg`)
@@ -41,7 +40,7 @@ export default function Hero() {
 
       <div id="about" className="about">
         <div className="about-top">
-          <div ref={frame} className="portrait" onPointerMove={tilt} onPointerLeave={rest}>
+          <div ref={frame} className="portrait" onPointerDown={tilt} onPointerMove={tilt} onPointerLeave={rest} onPointerCancel={rest}>
             <img src={photo} alt="Shrey Chechani" width="640" height="800" />
           </div>
           <div>

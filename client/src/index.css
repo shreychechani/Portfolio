@@ -74,7 +74,7 @@ a:hover { color: var(--thread); }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
-.skip-link { position: absolute; left: -999px; z-index: 2; padding: 0.75rem 1rem; background: var(--ink); color: var(--ground); }
+.skip-link { position: absolute; left: -999px; z-index: 11; padding: 0.75rem 1rem; background: var(--ink); color: var(--ground); }
 .skip-link:focus { left: 1rem; top: 1rem; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -98,15 +98,15 @@ a:hover { color: var(--thread); }
 }
 
 /* Header */
-.header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 1rem 0; }
+.header { display: grid; grid-template-columns: minmax(0, 1fr) 84px; align-items: center; padding-block: 1rem 0; }
 .header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .header-name { white-space: nowrap; font-size: 1.375rem; font-weight: 700; font-stretch: 108%; }
-.header-nav { order: 3; width: 100%; display: flex; justify-content: space-between; font-size: clamp(0.8125rem, 4.1vw, 1.125rem); font-weight: 500; }
+.header-nav { grid-row: 2; display: flex; flex-wrap: wrap; gap: 0 1.15rem; font-size: 1.125rem; font-weight: 500; }
 .header-nav a:hover { text-decoration: underline; }
 
 /* Lamp: the theme switch (Lamp.jsx moves it) */
-.lamp { position: relative; width: 44px; height: 44px; view-transition-name: lamp; }
-.lamp button { position: absolute; top: -1rem; left: -4px; width: 56px; height: calc(1rem + 46px); padding: 0; border: 0; background: none; color: inherit; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.lamp { grid-area: 1 / 2; justify-self: center; position: relative; width: 44px; height: 44px; view-transition-name: lamp; }
+.lamp button { position: absolute; top: -1rem; left: -20px; width: 84px; height: 150px; padding: 0; border: 0; background: none; color: inherit; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
 .lamp button:active { cursor: grabbing; }
 .lamp svg { position: absolute; left: 50%; top: 0; overflow: visible; pointer-events: none; }
 .lamp-wire, .lamp-cord { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; }
@@ -121,18 +121,22 @@ a:hover { color: var(--thread); }
   clip-path: polygon(calc(50% - var(--lamp-w, 30px)) 0, calc(50% + var(--lamp-w, 30px)) 0, 82% 100%, 18% 100%);
   background: linear-gradient(rgb(255 226 173 / 0.42), rgb(118 165 255 / 0.3) 11%, rgb(118 165 255 / 0) 82%);
 }
+/* A narrow screen shows less of the beam, so it is brighter there */
+@media (max-width: 700px) { .beam { background: linear-gradient(rgb(255 226 173 / 0.62), rgb(140 180 255 / 0.4) 10%, rgb(118 165 255 / 0.26) 50%, rgb(118 165 255 / 0) 96%); } }
+.wash { position: fixed; inset: 0; z-index: 9; pointer-events: none; }
 [data-theme='dark'] .beam { opacity: 0; }
 .sky i, .sky b { position: absolute; border-radius: 50%; background: #ffffff; opacity: 0; }
 [data-theme='dark'] .sky i { opacity: 0.75; }
 /* Stars in the middle would sit behind the words on narrow screens */
 @media (max-width: 899px) { .sky i:nth-of-type(n + 21):nth-of-type(-n + 23) { display: none; } }
+@media (max-width: 700px) { .sky i { scale: 1.5; } .sky i:is(:nth-of-type(2), :nth-of-type(4), :nth-of-type(6)) { display: none; } }
 .sky b { left: 60%; top: 8%; width: 110px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #ffffff, transparent); }
 
 
 /* Hero */
 /* The hero's background runs up behind the header, so the lamp's light and the stars cover both */
-.header-band { --head: calc(1rem + 88px); height: var(--head); position: relative; z-index: 1; background: none; }
-.hero-band { --head: calc(1rem + 88px); position: relative; margin-top: calc(-1 * var(--head)); padding-top: var(--head); }
+.header-band { --head: calc(1rem + 132px); height: var(--head); position: relative; z-index: 10; background: none; }
+.hero-band { --head: calc(1rem + 132px); position: relative; margin-top: calc(-1 * var(--head)); padding-top: var(--head); }
 .hero { position: relative; }
 .hero { display: grid; gap: 3rem; padding-block: 2rem 4rem; }
 .hero h1 {
@@ -265,8 +269,8 @@ a:hover { color: var(--thread); }
 @media (min-width: 701px) {
   .header-band, .hero-band { --head: calc(1.25rem + 44px); }
   .lamp button { top: -1.25rem; left: -20px; width: 84px; height: 166px; }
-  .header { flex-wrap: nowrap; gap: clamp(1rem, 3vw, 2.25rem); padding-top: 1.25rem; }
-  .header-nav { order: 0; width: auto; margin-left: auto; gap: clamp(1rem, 2.6vw, 2rem); }
+  .header { display: flex; justify-content: space-between; gap: clamp(1rem, 3vw, 2.25rem); padding-top: 1.25rem; }
+  .header-nav { flex-wrap: nowrap; margin-left: auto; font-size: 1.125rem; gap: clamp(1rem, 2.6vw, 2rem); }
   .switch { width: auto; }
 }
 
@@ -303,13 +307,14 @@ a:hover { color: var(--thread); }
 }
 
 @media (max-width: 350px) {
+  .header-nav { gap: 0 0.8rem; font-size: 1rem; }
   .btn { padding-inline: 1.1rem; }
   .switch button { padding-inline: 0.5rem; font-size: 1rem; }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .portrait img { transition: transform 0.25s ease-out; }
-  .portrait:hover img { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03); }
+  .portrait:is(:hover, :active) img { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03); }
 }
 
 /* Lights on: the bulb flickers before it settles. Lights off: stars come out, and one falls */
