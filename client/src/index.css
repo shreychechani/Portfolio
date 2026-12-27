@@ -121,8 +121,14 @@ a:hover { color: var(--thread); }
   clip-path: polygon(calc(50% - var(--lamp-w, 30px)) 0, calc(50% + var(--lamp-w, 30px)) 0, 82% 100%, 18% 100%);
   background: linear-gradient(rgb(255 226 173 / 0.42), rgb(118 165 255 / 0.3) 11%, rgb(118 165 255 / 0) 82%);
 }
-/* A narrow screen shows less of the beam, so it is brighter there */
-@media (max-width: 700px) { .beam { background: linear-gradient(rgb(255 226 173 / 0.62), rgb(140 180 255 / 0.4) 10%, rgb(118 165 255 / 0.26) 50%, rgb(118 165 255 / 0) 96%); } }
+/* On a phone the beam covers most of the screen, so there it is narrower, warmer and brighter.
+   Otherwise it is hard to tell from the background. */
+@media (max-width: 700px) {
+  .beam {
+    clip-path: polygon(calc(50% - var(--lamp-w, 30px)) 0, calc(50% + var(--lamp-w, 30px)) 0, 71% 100%, 29% 100%);
+    background: linear-gradient(rgb(255 222 140 / 0.9), rgb(255 214 140 / 0.52) 10%, rgb(214 214 214 / 0.42) 22%, rgb(160 200 255 / 0.42) 40%, rgb(140 185 255 / 0.3) 68%, rgb(118 165 255 / 0));
+  }
+}
 .wash { position: fixed; inset: 0; z-index: 9; pointer-events: none; }
 [data-theme='dark'] .beam { opacity: 0; }
 .sky i, .sky b { position: absolute; border-radius: 50%; background: #ffffff; opacity: 0; }
