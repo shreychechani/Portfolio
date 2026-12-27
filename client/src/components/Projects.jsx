@@ -48,8 +48,7 @@ function Room({ project: p, hiring }) {
   )
 }
 
-export default function Projects({ only, hiring }) {
-  const list = only ? only.map((id) => PROJECTS.find((p) => p.id === id)) : PROJECTS
+export default function Projects({ hiring }) {
   return (
     <section id="projects" className="projects" aria-labelledby="projects-title">
       <div className="wrap projects-top">
@@ -57,32 +56,30 @@ export default function Projects({ only, hiring }) {
         <p className="lead">They’re all running right now. Watch for a moment, then try them yourself.</p>
       </div>
 
-      {list.map((p) => <Room key={p.id} project={p} hiring={hiring} />)}
+      {PROJECTS.map((p) => <Room key={p.id} project={p} hiring={hiring} />)}
 
-      {only ? (
-        <p className="wrap projects-more"><a className="btn" href="/#delta">See the other four projects</a></p>
-      ) : (
-        <div className="bench">
-          <div className="wrap">
-            <h3>Two more</h3>
-            <div className="bench-grid">
-              {MORE.map((p) => {
-                const Toy = TOYS[p.id]
-                return (
-                  <article key={p.id} id={p.id} className={`bit bit-${p.id}`}>
-                    <Toy />
-                    <div className="bit-text">
-                      <h4>{p.title}</h4>
-                      <p>{p.text}</p>
-                      <Links links={p.links} title={p.title} />
-                    </div>
-                  </article>
-                )
-              })}
-            </div>
+      <div className="bench">
+        <div className="wrap">
+          <h3>Two more</h3>
+          <div className="bench-grid">
+            {MORE.map((p) => {
+              const Toy = TOYS[p.id]
+              return (
+                <article key={p.id} id={p.id} className={`bit bit-${p.id}`}>
+                  <Toy />
+                  <div className="bit-text">
+                    <h4>{p.title}</h4>
+                    <p>{p.text}</p>
+                    {hiring && <p>{p.how}</p>}
+                    {hiring && <p><strong>Built with:</strong> {p.tools}</p>}
+                    <Links links={p.links} title={p.title} />
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </div>
-      )}
+      </div>
     </section>
   )
 }

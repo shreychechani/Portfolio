@@ -1,7 +1,6 @@
 /* Projects: each one is a room with its own colours, and a toy in it */
 .projects-top { padding-block: 5rem 3rem; }
 .projects-top .lead { margin-top: 0.9rem; max-width: 46ch; }
-.projects-more { padding-block: 3.5rem 0; }
 
 .room { padding-block: 4.5rem; overflow: clip; background: var(--room, var(--ground)); color: var(--ink); }
 .room-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -99,8 +98,8 @@
 .stamps span { position: absolute; left: 4%; right: 4%; top: 79.5%; color: #ffeeda; font: 700 clamp(0.8rem, 3.6vw, 1.15rem)/1 var(--font); text-shadow: 0 1px 2px rgb(0 0 0 / 0.8); }
 
 /* Delta Radar: a station departures board */
-.room-delta { --veil: rgb(246 248 250 / 0.68); --ink-soft: #3b4a63; --rule: #aeb9c8; background: linear-gradient(var(--veil), var(--veil)), url(../assets/real/concrete.webp) 50% 0 / 700px; }
-[data-theme='dark'] .room-delta { --veil: rgb(13 20 34 / 0.8); --ink-soft: #b4c1d8; --rule: #46536c; }
+.room-delta { --veil: rgb(246 248 250 / 0.82); --ink-soft: #3b4a63; --rule: #aeb9c8; background: linear-gradient(var(--veil), var(--veil)), url(../assets/real/concrete.webp) 50% 0 / 700px; }
+[data-theme='dark'] .room-delta { --veil: rgb(13 20 34 / 0.88); --ink-soft: #b4c1d8; --rule: #46536c; }
 .departures { display: grid; gap: 1.75rem; }
 .board { position: relative; margin-top: 3.5rem; padding: clamp(0.8rem, 2.4%, 1.4rem); background: linear-gradient(#4a4e54, #23262a 7%, #1c1e21 93%, #101113); border-radius: 6px; box-shadow: inset 0 0 0 2px #55595f, inset 0 0 0 5px #17191b, 0 24px 44px rgb(10 20 40 / 0.35); }
 .board::before, .board::after { content: ''; position: absolute; bottom: 100%; width: 10px; height: 3.5rem; background: linear-gradient(90deg, #7d838b, #d4d8dc 40%, #6a7077); }

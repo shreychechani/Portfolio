@@ -10,7 +10,6 @@ export const HIRE = {
     ['Where', 'Jaipur now. Happy to move, or to work remotely'],
     ['In 2026', 'Two AI internships, at EY and Veloce AI'],
   ],
-  projects: ['ravel', 'scout', 'security-room'],
 }
 
 export const LINKS = {
@@ -183,6 +182,12 @@ export const PROJECTS = [
       ['Where it is now', 'Still being built, so you can’t install it yet'],
       ['Made by', 'Just me'],
     ],
+    how: [
+      ['The hard part', 'Learning what you work on without sharing your code. Before any AI reads a word, a filter takes out code, file paths and passwords, and when in doubt it deletes.'],
+      ['What I decided', 'Free, open source and on your own computer. My first plan was a paid website. I dropped it after people told me how they really find papers.'],
+      ['How it’s checked', 'About 2,000 tests so far. Before release, it has to beat the free alternatives in a blind test.'],
+    ],
+    tools: 'Python, SQLite, FastEmbed, Pydantic',
     links: [{ label: 'Follow it on GitHub', href: 'https://github.com/shreychechani/Delta-Radar' }],
   },
   {
@@ -195,6 +200,12 @@ export const PROJECTS = [
       ['Where it is now', 'Built and tested, but not fully trained yet'],
       ['Made by', 'A team of two, for a course'],
     ],
+    how: [
+      ['The hard part', 'Skipping work without changing the answer. The fast sliding window has to match a slow, simple version of itself to within 0.00001.'],
+      ['What we decided', 'Change one thing at a time. Every planned run uses the same data and settings, so we’ll know which idea helped.'],
+      ['How it’s checked', '11 tests, including one that proves a word can never peek at the words after it. The full training run is still to come.'],
+    ],
+    tools: 'Python, PyTorch, tiktoken, Kaggle GPUs',
     links: [{ label: 'Code on GitHub', href: 'https://github.com/shreychechani/GPT2-SparseAttn-MOE' }],
   },
 ]
@@ -203,7 +214,9 @@ export const MORE = [
   {
     id: 'route',
     title: 'Emergency Route Finder',
-    text: 'Finds the quickest road for an ambulance to reach a hospital, and another way when that one is blocked.',
+    text: 'Finds the quickest road from an accident in Jaipur to a hospital. If that road is too busy, it suggests another hospital that’s easier to reach.',
+    how: 'It searches the city’s real road map, about 110,000 points and 400 hospitals, with a shortest-path search (Dijkstra) written from scratch. The traffic is simulated.',
+    tools: 'Python, Flask, OpenStreetMap',
     links: [
       { label: 'Try the real one', href: 'https://emergency-route-finder.onrender.com' },
       { label: 'Code on GitHub', href: 'https://github.com/shreychechani/Emergency-Route-Finder' },
@@ -213,6 +226,8 @@ export const MORE = [
     id: 'meetcut',
     title: 'MeetCut',
     text: 'Listens to a recorded meeting, writes the notes and to-dos, and emails them to everyone.',
+    how: 'One recording goes through six steps, from sound to text to a PDF in your inbox. If the email fails, the notes are still safe. Made by a team of two, for a course.',
+    tools: 'React, Node.js, MongoDB, Whisper, Groq',
     links: [{ label: 'Code on GitHub', href: 'https://github.com/shreychechani/MeetCut' }],
   },
 ]

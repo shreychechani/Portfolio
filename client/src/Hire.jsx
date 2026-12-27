@@ -51,7 +51,7 @@ export default function Hire() {
             </div>
           </div>
         </section>
-        <Projects only={HIRE.projects} hiring />
+        <Projects hiring />
         <Experience />
         <Skills />
         <Education />
