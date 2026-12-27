@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { SERVICES } from '../data'
-import CostDemo from '../scenes/CostDemo'
-import { AgentScene, CheckScene } from '../scenes/services'
+import { AgentScene, PlanScene } from '../scenes/services'
 import desktop from '../assets/krunchkin-desktop.webp'
 import phone from '../assets/krunchkin-phone.webp'
 
@@ -14,7 +13,7 @@ function SiteShots() {
   )
 }
 
-const DEMOS = { cost: CostDemo, agent: AgentScene, check: CheckScene, site: SiteShots }
+const DEMOS = { agent: AgentScene, plan: PlanScene, site: SiteShots }
 
 export default function Services({ onPick }) {
   const [open, setOpen] = useState([SERVICES[0].id])

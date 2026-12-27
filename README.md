@@ -13,7 +13,7 @@ My portfolio site, written for freelance clients first and recruiters second. Vi
 ## Features
 
 - React + Vite, with no UI or animation libraries
-- Four services with demos, a savings calculator and two example reports (`public/example-*.html`)
+- Three services with live demos, and an example AI plan (`public/example-ai-plan.html`)
 - Contact by email, with the chosen service as the subject
 - Headline letters that swell near the cursor, using a variable font
 - Seven projects that run on their own while they are on screen: Ravel's real call graph, a small GPT-2's attention pattern, a desk, rubber stamps, a station departures board, a street map and a cassette

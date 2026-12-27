@@ -28,7 +28,7 @@ export const RAVEL = {
 // The big headline, one entry per line
 export const HEADLINE = ['I make AI', 'useful.']
 export const INTRO =
-  'I automate the work your team repeats, check apps built with AI, and cut what AI costs to run. You get a fixed price before I start.'
+  'I automate the work your team repeats, and I help you find where AI is worth using and where it isn’t. You get a fixed price before I start.'
 
 // `demo` picks the animation in components/Services.jsx
 export const SERVICES = [
@@ -44,26 +44,15 @@ export const SERVICES = [
     link: { label: 'See Opportunity Scout', href: '#scout' },
   },
   {
-    id: 'app-check',
-    demo: 'check',
-    problem: 'Is my AI-built app safe?',
-    name: 'AI-built app check',
-    price: 'From $150',
-    time: 'One JavaScript, TypeScript or Python app, in about a week. You get a fixed price for the fixes with the report',
-    text: 'You built an app with a tool like Lovable, Cursor or Claude Code. You share the code, and I read it and test a private copy the way a stranger would. You get a plain report of what I found, worst first, and how to fix it.',
-    proof: 'It finds common, serious mistakes. It can’t promise an app is completely safe, and nobody honestly can.',
-    link: { label: 'See an example report', href: '/example-app-check.html' },
-  },
-  {
-    id: 'cost-check',
-    demo: 'cost',
-    problem: 'My AI costs too much.',
-    name: 'AI cost check',
-    price: 'From $200',
-    time: 'One AI feature, in about a week',
-    text: 'I run your real prompts on cheaper models and measure the answers side by side. You get a report showing which steps can switch, what that saves, and where quality would drop.',
-    proof: 'I can’t promise a saving before I test. If no cheaper model is good enough, the report says so and you stay where you are.',
-    link: { label: 'See an example report', href: '/example-cost-check.html' },
+    id: 'consulting',
+    demo: 'plan',
+    problem: 'Where can AI help us?',
+    name: 'AI consulting',
+    price: 'From ₹5,000 or $100',
+    time: 'One shop, team or problem, in about a week. If you then hire me to build it, this fee comes off the price',
+    text: 'We talk for an hour about how your work really runs. Then you get a two-page plan: the three best places to use AI, which tools to pick, what each one costs, and where a person or a simple sheet does the job better.',
+    proof: 'At EY, I tested which AI models were good enough to answer tax questions. If AI isn’t right for you, the plan says so.',
+    link: { label: 'See an example plan', href: '/example-ai-plan.html' },
   },
   {
     id: 'website',
@@ -79,8 +68,7 @@ export const SERVICES = [
 
 // Claims a visitor can check, each with its proof
 export const PROOF = [
-  { claim: 'What an app check looks like: an example report on a made-up shop app.', label: 'Read the app report', href: '/example-app-check.html' },
-  { claim: 'What a cost check looks like: an example report with made-up numbers, including where a cheaper model failed.', label: 'Read the cost report', href: '/example-cost-check.html' },
+  { claim: 'What you get from AI consulting: an example plan for a made-up jewellery shop, including what not to use AI for.', label: 'Read the example plan', href: '/example-ai-plan.html' },
   { claim: 'My AI agents fix a security bug, then wait for a person before anything is merged.', label: 'Watch the demo', href: 'https://www.youtube.com/watch?v=6GzCkDI_PWw' },
   { claim: 'Security tools raised 60 warnings on two test projects. Ravel cut them to 7, and all 7 were real problems. It’s a small test that we marked ourselves.', label: 'Read the benchmark', href: RAVEL.benchmark },
   { claim: 'I passed Anthropic’s Claude Code in Action course.', label: 'Verify the certificate', href: 'https://verify.skilljar.com/c/fm4aotaq3vma' },
@@ -89,7 +77,7 @@ export const PROOF = [
 
 // These are promises. Only keep the ones you will honour every time.
 export const PROMISES = [
-  { title: 'You see it first', text: 'The first look is free: a few of your messages through an automation, the first thing I find in your app, or one of your prompts on a cheaper model. Pay half only if you like it, and the rest when it’s finished.' },
+  { title: 'You see it first', text: 'The first look is free: a few of your messages through an automation, or a short call about where AI could help. Pay half only if you like it, and the rest when it’s finished.' },
   { title: 'You get a finish date', text: 'It’s written down before you pay, and it already allows for my exams.' },
   { title: 'Your data stays yours', text: 'I work on a copy with names and numbers hidden where I can. I tell you which AI service will read it, never use it for anyone else, and delete it when the work ends. I’m happy to sign an NDA.' },
   { title: 'I fix it if it breaks', text: 'Fixes are free for 30 days after it goes live, and I reply within a day. After that I can look after it for a small monthly fee.' },
