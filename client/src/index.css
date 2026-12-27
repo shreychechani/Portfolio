@@ -32,7 +32,7 @@
   --real: #ff7a35;
   --on-tag: #0b1730;
   --action: #2f6bf0;
-  --block: #0f2f70;
+  --block: #07142e;
   --block-text: #ffffff;
 }
 
@@ -100,14 +100,46 @@ a:hover { color: var(--thread); }
 /* Header */
 .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 1rem 0; }
 .header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.header-name { font-size: 1.375rem; font-weight: 700; font-stretch: 108%; }
+.header-name { white-space: nowrap; font-size: 1.375rem; font-weight: 700; font-stretch: 108%; }
 .header-nav { order: 3; width: 100%; display: flex; justify-content: space-between; font-size: clamp(0.8125rem, 4.1vw, 1.125rem); font-weight: 500; }
 .header-nav a:hover { text-decoration: underline; }
-.theme-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border: 0; background: none; color: inherit; cursor: pointer; }
+
+/* Lamp: the theme switch (Lamp.jsx moves it) */
+.lamp { position: relative; width: 44px; height: 44px; view-transition-name: lamp; }
+.lamp button { position: absolute; top: -1rem; left: -4px; width: 56px; height: calc(1rem + 46px); padding: 0; border: 0; background: none; color: inherit; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.lamp button:active { cursor: grabbing; }
+.lamp svg { position: absolute; left: 50%; top: 0; overflow: visible; pointer-events: none; }
+.lamp-wire, .lamp-cord { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; }
+.lamp-shade { fill: #ff6a2b; }
+.lamp-shine { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
+.lamp-bulb { fill: #ffe2ad; }
+.lamp-knob { fill: #ffffff; }
+[data-theme='dark'] .lamp-shade { fill: #b9481a; }
+[data-theme='dark'] .lamp-shine { opacity: 0.2; }
+[data-theme='dark'] .lamp-bulb { fill: #51648a; }
+[data-theme='dark'] .lamp-knob { fill: #ffc46b; }
+
+/* What the lamp lights: a beam when it is on, stars when it is off */
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.beam {
+  position: absolute; left: calc(var(--lamp-x, 90%) - 700px); top: var(--lamp-y, 86px); width: 1400px; height: 900px;
+  transform-origin: 50% calc(-1 * var(--lamp-y, 86px));
+  clip-path: polygon(calc(50% - var(--lamp-w, 30px)) 0, calc(50% + var(--lamp-w, 30px)) 0, 82% 100%, 18% 100%);
+  background: linear-gradient(rgb(255 226 173 / 0.42), rgb(118 165 255 / 0.3) 11%, rgb(118 165 255 / 0) 82%);
+}
+[data-theme='dark'] .beam { opacity: 0; }
+.sky i, .sky b { position: absolute; border-radius: 50%; background: #ffffff; opacity: 0; }
+[data-theme='dark'] .sky i { opacity: 0.75; }
+/* Stars in the middle would sit behind the words on narrow screens */
+@media (max-width: 899px) { .sky i:nth-of-type(n + 21):nth-of-type(-n + 23) { display: none; } }
+.sky b { left: 60%; top: 8%; width: 110px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #ffffff, transparent); }
+
 
 /* Hero */
-/* Overlap the header by a pixel so no hairline shows between the two navy bands */
-.hero-band { position: relative; margin-top: -1px; }
+/* The hero's background runs up behind the header, so the lamp's light and the stars cover both */
+.header-band { --head: calc(1rem + 88px); height: var(--head); position: relative; z-index: 1; background: none; }
+.hero-band { --head: calc(1rem + 88px); position: relative; margin-top: calc(-1 * var(--head)); padding-top: var(--head); }
+.hero { position: relative; }
 .hero { display: grid; gap: 3rem; padding-block: 2rem 4rem; }
 .hero h1 {
   font-size: min(21vw, 9rem);
@@ -264,8 +296,10 @@ a:hover { color: var(--thread); }
 .contact footer > a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 701px) {
-  .header { flex-wrap: nowrap; gap: 2.25rem; padding-top: 1.25rem; }
-  .header-nav { order: 0; width: auto; margin-left: auto; gap: 2rem; }
+  .header-band, .hero-band { --head: calc(1.25rem + 44px); }
+  .lamp button { top: -1.25rem; left: -20px; width: 84px; height: 166px; }
+  .header { flex-wrap: nowrap; gap: clamp(1rem, 3vw, 2.25rem); padding-top: 1.25rem; }
+  .header-nav { order: 0; width: auto; margin-left: auto; gap: clamp(1rem, 2.6vw, 2rem); }
   .graph canvas { height: 34rem; }
   .graph figcaption { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; }
   .graph figcaption p { min-height: 3em; }
@@ -323,5 +357,20 @@ a:hover { color: var(--thread); }
   .portrait:hover img { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.03); }
 }
 
-/* Theme change: the new theme opens over the old one (see Header.jsx) */
+/* Lights on: the bulb flickers before it settles. Lights off: stars come out, and one falls */
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme='light'] .beam, [data-theme='light'] .lamp-bulb { animation: flicker 0.7s linear; }
+  [data-theme='dark'] .sky i { animation: star-out 0.5s calc(0.35s + var(--i) * 0.045s) backwards, twinkle 4s calc(2.5s + var(--i) * 0.37s) ease-in-out infinite alternate; }
+  [data-theme='dark'] .sky b { animation: falling-star 0.9s 1.9s ease-in; }
+}
+@keyframes flicker { 0%, 14%, 34% { opacity: 0.15; } 8%, 24%, 44%, 100% { opacity: 1; } }
+@keyframes star-out { from { opacity: 0; transform: scale(3); } }
+@keyframes twinkle { to { opacity: 0.25; } }
+@keyframes falling-star { from { opacity: 0; transform: rotate(-14deg) translateX(0); } 25% { opacity: 0.9; } to { opacity: 0; transform: rotate(-14deg) translateX(-340px); } }
+
+/* Theme change: light spreads from the bulb, or shrinks back into it (see Lamp.jsx) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+[data-lights='dark']::view-transition-old(root) { z-index: 1; }
+/* The lamp stays live on top, so it keeps swinging while the page changes */
+::view-transition-group(lamp), ::view-transition-new(lamp) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(lamp) { display: none; }
