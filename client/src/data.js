@@ -1,5 +1,18 @@
 // All site content lives here. Edit this file to update the portfolio.
 
+// The page for recruiters: hire/index.html
+export const HIRE = {
+  title: ['AI engineer.', 'Full stack.'],
+  intro: 'I’m Shrey, a final-year computer science student in Jaipur. I build AI agents and the apps around them, and I test them until I can show they work.',
+  facts: [
+    ['Looking for', 'AI Engineer or Full-Stack Developer'],
+    ['Can start', 'Full time from July 2027'],
+    ['Where', 'Jaipur now. Happy to move, or to work remotely'],
+    ['In 2026', 'Two AI internships, at EY and Veloce AI'],
+  ],
+  projects: ['ravel', 'scout', 'security-room'],
+}
+
 export const LINKS = {
   email: 'shreychechani@gmail.com',
   linkedin: 'https://www.linkedin.com/in/shreychechani',
@@ -101,23 +114,64 @@ export const FAQ = [
   { q: 'What if AI isn’t the answer?', a: 'I’ll say so before you pay anything. Sometimes a simple rule or a spreadsheet does the job better.' },
 ]
 
-export const FEATURED = [
+// `forYou` shows on the home page, `how` on the page for recruiters. `Toy` is chosen in components/Projects.jsx
+export const PROJECTS = [
+  {
+    id: 'ravel',
+    title: 'Ravel',
+    lead: 'Finds which security warnings an attacker can actually reach.',
+    body: 'Scanners read one file at a time, so they bury real bugs in noise. Ravel maps how a whole Python codebase connects, then asks whether outside input can get to each warning. It runs entirely on your machine.',
+    forYou: 'fewer false alarms, so people fix what matters first.',
+    facts: [
+      ['Result', '60 warnings cut to 7, all 7 real'],
+      ['Call graph', '98.3% precision on the public PyCG benchmark'],
+      ['Team', 'College major project with Abhas Sachan and Ayush Sharma'],
+      ['Built with', 'Python, tree-sitter, Jedi, NetworkX, FastAPI, Next.js'],
+    ],
+    note: 'Measured on two repos that we labelled ourselves, so treat it as an early signal. Ravel only filters, so it can’t find a bug the scanners missed.',
+    how: [
+      ['The hard part', 'Python rarely says which function a call will hit. When Ravel can’t work it out, it marks the link “unknown” and keeps it, because dropping it could hide a real bug.'],
+      ['What didn’t work', 'We added an AI model to judge the warnings. A small local one called a real SQL injection safe, so it ships switched off. The graph does the work.'],
+      ['How it’s checked', 'More than 190 tests, 42 of 42 hand-checked links correct, and one command that reproduces the whole benchmark.'],
+    ],
+    links: [{ label: 'Code on GitHub', href: RAVEL.github }, { label: 'Read the benchmark', href: RAVEL.benchmark }],
+  },
   {
     id: 'scout',
     title: 'Opportunity Scout',
     lead: 'Reads thousands of job posts every morning and hands back the three to five worth writing to.',
-    body: 'Plain rules drop most roles before any model runs. The rest get a fit score, a named person to contact, and a short draft that may only claim what is in your profile. A second model checks each draft. Scout never sends anything; you do.',
+    body: 'Plain rules drop most jobs before any AI runs. The rest get a fit score, a named person to contact, and a short draft that may only claim what is in your profile. A second model checks each draft. Scout never sends anything; you do.',
     forYou: 'sorting enquiries, applications or tenders before anyone has to read them.',
-    tech: 'Python, Pydantic, SQLite, Groq',
+    facts: [
+      ['Every morning', 'About 3,400 open jobs from 81 companies'],
+      ['Comes back with', 'Three to five, each with a draft'],
+      ['Team', 'Just me'],
+      ['Built with', 'Python, Pydantic, SQLite, Groq'],
+    ],
+    how: [
+      ['The hard part', 'Keeping AI drafts honest. A draft may only use facts from the profile, and a rule check plus a second model try to catch it lying.'],
+      ['What I decided', 'Rules before models. Most jobs are dropped by plain code, so a run costs cents, or nothing on a free tier.'],
+      ['How it’s checked', 'More than 150 tests that run offline, plus a hand-judged set with 13 real job posts, including the ones that caught bugs.'],
+    ],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/shreychechani/Opportunity-Scout' }],
   },
   {
     id: 'security-room',
     title: 'Ravel Security Room',
-    lead: 'AI agents triage security findings in a team chat, and nothing merges until a human says yes.',
-    body: 'Agents dismiss the findings no request can reach, using Ravel’s call graph as proof. They fix the real one on a branch, scan again to show it is gone, then wait for approval. Built in four days for the Flip the Switch hackathon, with 136 tests.',
+    lead: 'AI agents sort security warnings in a team chat, and nothing merges until a person says yes.',
+    body: 'Agents dismiss the warnings no request can reach, using Ravel’s call graph as proof. They fix the real one on a branch, scan again to show it is gone, then wait for one exact word from the right person.',
     forYou: 'agents that do the work, with a person approving the risky step.',
-    tech: 'Python, Switch, Claude Code',
+    facts: [
+      ['Time', 'Four days, for the Flip the Switch hackathon'],
+      ['Checked by', '136 tests'],
+      ['Team', 'With Abhas Sachan and Ayush Sharma'],
+      ['Built with', 'Python, Switch, Claude Code'],
+    ],
+    how: [
+      ['The hard part', 'Making “a person decides” impossible to talk around. Only the owner’s own account can approve, and the chat platform refuses everyone else.'],
+      ['What we decided', 'Proof comes from the call graph, not from an AI’s opinion. The agents only pass it on.'],
+      ['How it’s checked', 'All eight steps also run offline, so anyone can clone it and see it work in about five minutes.'],
+    ],
     links: [
       { label: 'Watch the demo', href: 'https://www.youtube.com/watch?v=6GzCkDI_PWw' },
       { label: 'Code on GitHub', href: 'https://github.com/shreychechani/ravel-security-room' },
@@ -127,37 +181,23 @@ export const FEATURED = [
     id: 'delta',
     title: 'Delta Radar',
     lead: 'Point it at your own work and get only the new papers that matter to it.',
-    body: 'An open-source research radar where every claim links to the exact sentence it came from. Designed to run on your machine with your own model, or inside Claude Code and Cursor through MCP.',
-    status: 'In progress: just started, and being built in public.',
-    tech: 'Python, MCP',
+    body: 'An open-source research radar where every claim links to the exact sentence it came from. Designed to run on your machine with your own model, or inside Claude Code through MCP.',
+    status: 'In progress. I’m building it in public, and it isn’t ready to install yet.',
+    facts: [['Team', 'Just me'], ['Built with', 'Python, MCP']],
     links: [{ label: 'Follow it on GitHub', href: 'https://github.com/shreychechani/Delta-Radar' }],
   },
   {
     id: 'gpt2',
-    title: 'GPT-2 with sparse attention',
-    lead: 'A 29.9M-parameter language model in plain PyTorch, built to test one change at a time.',
-    body: 'Starts from a dense baseline, then adds sliding-window attention, a mixture of four experts, and DeepSeek-style learned sparsity. Data, seed and settings stay fixed, so any difference comes from the change itself. Sized to train on a free Kaggle T4.',
-    status: 'In progress: the model and training loop are tested, and the comparison runs come next.',
-    tech: 'Python, PyTorch',
+    title: 'A small GPT-2',
+    lead: 'A 29.9M-parameter language model in plain PyTorch, sized to train on a free Kaggle GPU.',
+    body: 'Normal attention compares every word with every earlier word. The sliding window only looks nearby, which saves most of the work on long text. Pick a word to see the difference.',
+    status: 'Unfinished. The model, the sliding window and the training loop are built and tested, but the full comparison hasn’t been run.',
+    facts: [['Team', 'Course project with a classmate'], ['Built with', 'Python, PyTorch']],
     links: [{ label: 'Code on GitHub', href: 'https://github.com/shreychechani/GPT2-SparseAttn-MOE' }],
   },
 ]
 
 export const MORE = [
-  {
-    id: 'meetcut',
-    title: 'MeetCut',
-    text: 'Turns Zoom, Meet and Teams recordings into summaries, action items and FAQs, then emails them out as a PDF.',
-    tech: 'React, Node.js, MongoDB, Whisper, Llama 3.3',
-    links: [{ label: 'Code', href: 'https://github.com/shreychechani/MeetCut' }],
-  },
-  {
-    id: 'land',
-    title: 'Blockchain land registry',
-    text: 'One place for registration, ownership transfer, liens and disputes, with six modules covered by 70+ tests.',
-    tech: 'Solidity, Hardhat, React, IPFS',
-    links: [{ label: 'Code', href: 'https://github.com/Tusharparihar05/land-registry-web3' }],
-  },
   {
     id: 'route',
     title: 'Emergency Route Finder',
@@ -167,6 +207,20 @@ export const MORE = [
       { label: 'Live demo', href: 'https://emergency-route-finder.onrender.com' },
       { label: 'Code', href: 'https://github.com/shreychechani/Emergency-Route-Finder' },
     ],
+  },
+  {
+    id: 'land',
+    title: 'Blockchain land registry',
+    text: 'One place for registration, ownership transfer, liens and disputes, with six modules covered by 70+ tests.',
+    tech: 'Solidity, Hardhat, React, IPFS',
+    links: [{ label: 'Code', href: 'https://github.com/Tusharparihar05/land-registry-web3' }],
+  },
+  {
+    id: 'meetcut',
+    title: 'MeetCut',
+    text: 'Turns Zoom, Meet and Teams recordings into summaries, action items and FAQs, then emails them out as a PDF.',
+    tech: 'React, Node.js, MongoDB, Whisper, Llama 3.3',
+    links: [{ label: 'Code', href: 'https://github.com/shreychechani/MeetCut' }],
   },
   {
     id: 'caption',

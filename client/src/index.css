@@ -165,12 +165,7 @@ a:hover { color: var(--thread); }
 .portrait { perspective: 800px; }
 .portrait img { display: block; width: 100%; height: auto; }
 
-/* Graph */
-.graph { min-width: 0; }
-.graph canvas { display: block; width: 100%; height: min(105vw, 30rem); cursor: grab; touch-action: pan-y; }
-.graph canvas:active { cursor: grabbing; }
-.graph figcaption { display: grid; gap: 1rem; }
-.graph figcaption p { min-height: 4.5em; }
+/* A choice of two */
 .switch { display: flex; border: 2px solid var(--ink); width: 100%; }
 .switch button {
   flex: 1; min-height: 48px; padding: 0.1rem 1rem 0; border: 0;
@@ -179,7 +174,7 @@ a:hover { color: var(--thread); }
 }
 .switch button[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
 
-.services, .work, .skills, .education, .experience, .faq, .proof-section, .contact { padding-block: 5rem; }
+.services, .skills, .education, .experience, .faq, .proof-section, .contact { padding-block: 5rem; }
 
 /* Services */
 .services > .wrap > .lead { margin-top: 0.75rem; }
@@ -237,29 +232,7 @@ a:hover { color: var(--thread); }
 .faq summary:hover { color: var(--thread); }
 .faq details p { padding-bottom: 1.4rem; }
 
-/* Work */
 .for-you strong { font-weight: 650; }
-.ravel { display: grid; gap: 3rem; margin-top: 2.5rem; }
-.ravel-top { display: grid; gap: 1.5rem; }
-.ravel h3 { font-size: clamp(2.25rem, 5vw, 3.75rem); letter-spacing: -0.02em; }
-.feature-text > * + * { margin-top: 1rem; }
-.feature-text .links { margin-top: 0.5rem; }
-.ravel-proof { display: grid; gap: 1.75rem; align-content: end; }
-.proof-row p { line-height: 1.25; }
-.proof-row strong { display: block; font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1; font-weight: 700; font-stretch: 108%; }
-.dots { display: flex; flex-wrap: wrap; gap: 6px; max-width: 434px; margin-top: 0.75rem; }
-.dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0.38; }
-.dots .real { background: var(--real); opacity: 1; }
-.note { font-size: 1rem; color: var(--ink-soft); }
-
-.feature { display: grid; gap: 1.75rem; margin-top: 3.5rem; padding-top: 3.5rem; border-top: 2px solid var(--rule); }
-.status { padding-left: 0.9rem; border-left: 4px solid var(--real); }
-
-/* Earlier projects */
-.more-title { margin-top: 5rem; }
-.more { display: grid; gap: 3.5rem; margin-top: 2rem; }
-.more h4 { margin-top: 1.25rem; font-size: 1.5rem; font-weight: 650; }
-.more h4 ~ p { margin-top: 0.4rem; }
 
 /* Experience */
 .job { display: grid; gap: 1rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 2px solid var(--rule); }
@@ -300,14 +273,11 @@ a:hover { color: var(--thread); }
   .lamp button { top: -1.25rem; left: -20px; width: 84px; height: 166px; }
   .header { flex-wrap: nowrap; gap: clamp(1rem, 3vw, 2.25rem); padding-top: 1.25rem; }
   .header-nav { order: 0; width: auto; margin-left: auto; gap: clamp(1rem, 2.6vw, 2rem); }
-  .graph canvas { height: 34rem; }
-  .graph figcaption { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; }
-  .graph figcaption p { min-height: 3em; }
   .switch { width: auto; }
 }
 
 @media (min-width: 900px) {
-  .services, .work, .skills, .education, .experience, .faq, .proof-section { padding-block: 7rem; }
+  .services, .skills, .education, .experience, .faq, .proof-section { padding-block: 7rem; }
   .services { padding-top: 5rem; }
   .service h3 button { grid-template-columns: 1fr auto auto; gap: 2rem; }
   .service small { grid-row: auto; font-size: 1.375rem; }
@@ -324,17 +294,8 @@ a:hover { color: var(--thread); }
   .about-top { grid-template-columns: 15rem 1fr; gap: 1.5rem; align-items: end; }
   .hero { grid-template-columns: 1.12fr 1fr; align-items: start; column-gap: 4.5rem; padding-block: 3rem 6rem; }
   .hero h1 { font-size: min(10.6vw, 9.4rem); }
-  .graph canvas { height: 30rem; }
-  .graph figcaption { grid-template-columns: 1fr; gap: 0.75rem; justify-items: center; text-align: center; }
-  .graph figcaption p { max-width: 50ch; }
-  .ravel-top { grid-template-columns: 1fr 1.15fr; column-gap: 4rem; align-items: center; }
-  .ravel-proof { grid-template-columns: 1fr 1fr; column-gap: 4rem; }
-  .ravel-proof .note { grid-column: 1 / -1; }
-  .more { grid-template-columns: 1fr 1fr; column-gap: 3rem; row-gap: 4.5rem; }
   .education-grid { grid-template-columns: 1fr 1fr; column-gap: 5rem; }
   .skills dl > div { grid-template-columns: 17rem 1fr; column-gap: 2rem; align-items: baseline; }
-  .feature { grid-template-columns: 5fr 7fr; column-gap: 4rem; }
-  .feature { margin-top: 5rem; padding-top: 5rem; align-items: center; }
   .job { grid-template-columns: 17rem 1fr; column-gap: 5rem; }
 }
 
@@ -374,3 +335,17 @@ a:hover { color: var(--thread); }
 /* The lamp stays live on top, so it keeps swinging while the page changes */
 ::view-transition-group(lamp), ::view-transition-new(lamp) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(lamp) { display: none; }
+
+/* The page for recruiters */
+.hire-side { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.hire-side img { display: block; width: 100%; height: auto; }
+.hire-side dl { margin: 0; }
+.hire-side dl > div { padding-block: 0.6rem 0.45rem; border-top: 2px solid var(--rule); }
+.hire-side dt { color: var(--ink-soft); }
+.hire-side dd { margin: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.25; }
+.hero.hire h1 { font-size: min(14vw, 9rem); }
+@media (min-width: 900px) {
+  .hero.hire { grid-template-columns: 1.25fr 1fr; }
+  .hero.hire h1 { font-size: min(7.6vw, 7rem); }
+  .hire-side { grid-template-columns: 15rem 1fr; align-items: end; }
+}

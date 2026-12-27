@@ -37,26 +37,23 @@ https://shreychechani.vercel.app/
 ```
 Portfolio/
 └── client/                        # React (Vite)
+    ├── index.html, hire/index.html  # the two pages
     ├── public/                    # resume, favicon, link preview image
     └── src/
         ├── data.js                # all text, projects, jobs and links
         ├── index.css              # colours, type and layout
-        ├── App.jsx
+        ├── App.jsx                # home page, for clients
+        ├── Hire.jsx               # /hire/ page, for recruiters
         ├── assets/                # portrait
-        ├── components/            # page sections
-        │   ├── Hero.jsx           # headline (Headline.jsx) + About me
-        │   ├── Services.jsx       # problems I solve, with prices
-        │   ├── Proof.jsx          # claims with links to check them
-        │   ├── Process.jsx, Faq.jsx, Contact.jsx
-        │   ├── Work.jsx           # projects
-        │   ├── ReachGraph.jsx     # 3D graph (graphLayout.js, drawGraph.js)
+        ├── components/            # page sections, shared by both pages
+        │   ├── Lamp.jsx, Sky.jsx  # light and dark switch
+        │   ├── Projects.jsx       # project rooms
         │   └── ...
-        └── scenes/                # one animation per project
-            ├── Stage.jsx          # player: steps, pause, plays on screen
-            ├── CostDemo.jsx, services.jsx  # the four service demos
-            ├── Ravel.jsx, SecurityRoom.jsx, Scout.jsx, Attention.jsx, Delta.jsx
-            ├── earlier.jsx        # the four earlier projects
-            └── roads.js           # street map and Dijkstra search
+        ├── toys/                  # one small working toy per project
+        │   ├── useSim.js          # runs a canvas simulation only while it is on screen
+        │   ├── Warnings.jsx, Sieve.jsx, Gate.jsx, Radar.jsx, Attention.jsx
+        │   └── Route.jsx (roads.js), Deed.jsx, Meeting.jsx, Caption.jsx
+        └── scenes/                # the service demos
 ```
 
 ---

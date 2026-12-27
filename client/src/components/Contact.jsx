@@ -1,7 +1,13 @@
 import { useState } from 'react'
 import { LINKS, UPDATED } from '../data'
 
-export default function Contact({ need }) {
+const CLIENT = {
+  title: 'What should we fix first?',
+  lead: 'Tell me what the problem is, how often it happens and when you need it solved. I reply within a day, and the first look is free.',
+  other: { label: 'Hiring for a job? See my page for recruiters', href: '/hire/' },
+}
+
+export default function Contact({ need, words = CLIENT }) {
   const [status, setStatus] = useState('Copy address')
   const subject = encodeURIComponent(need || 'A project for you')
 
@@ -18,10 +24,8 @@ export default function Contact({ need }) {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="wrap">
-        <h2 id="contact-title">What should we fix first?</h2>
-        <p className="lead">
-          Tell me what the problem is, how often it happens and when you need it solved. I reply within a day, and the first look is free.
-        </p>
+        <h2 id="contact-title">{words.title}</h2>
+        <p className="lead">{words.lead}</p>
         <p className="contact-email"><a href={`mailto:${LINKS.email}?subject=${subject}`}>{LINKS.email}</a></p>
         <div className="actions">
           <a
@@ -38,6 +42,7 @@ export default function Contact({ need }) {
             <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={LINKS.x} target="_blank" rel="noreferrer">X</a>
             <a href={LINKS.resume} download>Résumé</a>
+            <a href={words.other.href}>{words.other.label}</a>
           </p>
           <p>Shrey Chechani, Jaipur, India. Updated {UPDATED}.</p>
           <a href="#top">Back to top</a>

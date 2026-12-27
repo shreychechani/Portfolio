@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shrey Chechani, AI engineer and full-stack developer</title>
+    <meta name="description" content="Final-year computer science student looking for an AI engineer or full-stack developer role from July 2027. Projects you can try, two AI internships at EY and Veloce AI, and a résumé." />
+    <link rel="canonical" href="https://shreychechani.vercel.app/hire/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shreychechani.vercel.app/hire/" />
+    <meta property="og:title" content="Shrey Chechani: AI engineer, full stack" />
+    <meta property="og:description" content="Projects you can try, two AI internships, and a résumé. Full time from July 2027." />
+    <meta property="og:image" content="https://shreychechani.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- The site has its own themes, so stop mobile browsers auto-darkening it -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a2a66" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the wrong one
+      (function () {
+        // The visitor's own choice first, then whatever their device is set to
+        var theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        try { theme = localStorage.getItem('portfolio-theme') || theme } catch (e) {}
+        if (theme !== 'dark') theme = 'light'
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/hire-main.jsx"></script>
+  </body>
+</html>

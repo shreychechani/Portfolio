@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { HEADLINE } from '../data'
 
 const REST = { width: 108, weight: 760 }
 
 // The font can change width and weight smoothly, so letters swell near the cursor
-export default function Headline({ id }) {
+export default function Headline({ id, lines }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -57,8 +56,8 @@ export default function Headline({ id }) {
   }, [])
 
   return (
-    <h1 id={id} ref={ref} aria-label={HEADLINE.join(' ')}>
-      {HEADLINE.map((line) => (
+    <h1 id={id} ref={ref} aria-label={lines.join(' ')}>
+      {lines.map((line) => (
         <span key={line} aria-hidden="true">
           {[...line].map((c, n) => (c === ' ' ? ' ' : <i key={n}>{c}</i>))}
         </span>

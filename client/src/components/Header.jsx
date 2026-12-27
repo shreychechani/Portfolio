@@ -1,6 +1,6 @@
 import Lamp from './Lamp'
 
-const NAV = [
+const HOME = [
   ['About', '#about'],
   ['Services', '#services'],
   ['Projects', '#projects'],
@@ -8,13 +8,13 @@ const NAV = [
   ['Contact', '#contact'],
 ]
 
-export default function Header() {
+export default function Header({ nav = HOME }) {
   return (
     <div className="band header-band">
     <header className="header wrap" id="top">
       <a className="header-name" href="#top">Shrey Chechani</a>
       <nav className="header-nav" aria-label="Sections">
-        {NAV.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+        {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
       </nav>
       <Lamp />
     </header>
